@@ -30,6 +30,7 @@ Claude is Anthropic's AI assistant family, available as a web/desktop chat app (
 | [ECC](https://github.com/affaan-m/ECC)                                       | Agent harness for AI coding assistants: 71 subagents, 311 skills, hooks, rules and memory.                                                                                                                    |
 | [claudian](https://github.com/YishenTu/claudian)                             | Obsidian plugin that integrates Claude Code directly into your vault. Supports agentic file ops, bash commands, inline editing with diff previews, slash commands, skills/subagents, vision, and MCP servers. |
 | [notebooklm-ai-plugin](https://github.com/proyecto26/notebooklm-ai-plugin)  | Claude Code skill that brings Google NotebookLM into the terminal: chat with notebook AI, generate 9 artifact types (slides, audio, video, mind maps, quizzes, flashcards, infographics, reports, data tables), manage sources (URLs, YouTube, files, text), and run fast/deep web research. |
+| [claude-code-harness](https://github.com/Chachamaru127/claude-code-harness) | Harness that drives Claude Code through a plan → work → review cycle, leaving the human to judge the result. |
 ### Skills & Collections
 
 Agent skills (anthropics/skills, obsidian-skills, impeccable, marketingskills...) live in [[Agent Skills]]. Subagent collections stay here.

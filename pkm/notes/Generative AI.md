@@ -61,6 +61,14 @@ Create or manipulate visual content from text prompts or learned patterns.
 
 - Still in development; generates video clips from descriptions.
 - Examples: Runway ML, Sora (OpenAI), Meta Make-A-Video.
+
+## Tools
+
+| Tool | Description |
+| ---- | ----------- |
+| [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | Node-graph engine to run diffusion, video, 3D and audio models locally; the workflow is the artifact, editable and scriptable via API |
+| [Stable-diffusion-web](https://github.com/AUTOMATIC1111/stable-diffusion-webui) | Stable Diffusion web UI |
+
 # Audio & Music Generatio
 
 Produce natural-sounding speech, effects, or music compositions.

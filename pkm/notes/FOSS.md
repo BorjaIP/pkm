@@ -8,6 +8,7 @@ tags:
 FOSS stands for **Free and Open Source Software**, which refers to software that allows users to use, modify, and distribute the software freely. It emphasizes the freedom to access the source code and make changes, rather than just being free of cost.
 
 - https://openalternative.co/
+- https://github.com/GeiserX/awesome-spain - open source software with specific support for Spain, its administrations and public services
 
 ## Open Source Alternatives
 
@@ -27,5 +28,6 @@ Open-source or self-hosted replacements for well-known proprietary products. Bro
 | [Twenty](https://github.com/twentyhq/twenty) | Salesforce | Open-source self-hosted CRM, a modern alternative to Salesforce |
 | [Rustdesk](https://github.com/rustdesk/rustdesk) | TeamViewer | An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer. |
 | [Dokploy](https://github.com/Dokploy/dokploy) | Vercel, Netlify, Heroku | Open Source Alternative to Vercel, Netlify and Heroku |
+| [OpenSpot Music](https://github.com/BlackHatDevX/openspot-music-app) | Spotify | Free open-source music app to stream and download tracks on Android, iOS, macOS, Windows and Linux |
 
 See also: [[CRM]] (Twenty), [[Homelab]], [[Tools]], [[Remote Access]], [[PaaS]], [[MacOS]], [[LLM]].

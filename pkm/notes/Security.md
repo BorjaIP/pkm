@@ -18,6 +18,8 @@ tags:
 | [YubiKey](https://github.com/Opsek/Yubikeys-cheatsheet) | Hardware security key: FIDO2, OTP, GPG, SSH. See [[YubiKey]] |
 | [1Password for Agents](https://1password.com/personal-ai-agent-integrations) | AI agents sign in without seeing credentials; the user approves each fill on their own device |
 | [Bitwarden Agent Access SDK](https://bitwarden.com/products/secrets-manager/) | Just-in-time credential injection for agents with human approval and end-to-end encryption |
+| [Airgorah](https://github.com/martin-olivier/airgorah) | Linux GUI for auditing WiFi security: captures handshakes and PMKIDs, tests deauthentication; only for networks you own |
+| [ARTEX](https://github.com/BaaRai/ARTEX) | Self-hosted multi-agent offensive security: a planner explores, workers run real tools, and each finding stays bound to the assets and HTTP traffic that prove it |
 # Secure Protocols
 ## TLS
 
@@ -30,3 +32,6 @@ One of the most important pieces of information in an SSL certificate is the web
 
 **Certificate authorities** (CA) are responsible for issuing SSL certificates.
 
+## Articles
+
+- [[Shirudo - AI agents shield Linux with eBPF]] — agent-written, signed eBPF shields that block an exploit's code path while the service keeps running.

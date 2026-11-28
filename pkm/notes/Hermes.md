@@ -137,6 +137,8 @@ Hermes grows through **plugins and skills, not core changes**. A plugin is a dir
 | Plugin | Surface | What it adds |
 | ------ | ------- | ------------ |
 | [Memory Wiki](https://github.com/NousResearch/hermes-official-plugins/tree/main/memory-wiki) | dashboard tab + opt-in Desktop page | Browsable session-history wiki (subject pages and daily logs derived from `state.db`) plus a read-only `MEMORY.md` / `USER.md` audit panel |
+| [hermes-security](https://hermes-agent.nousresearch.com/marketplace/hermes-security) | toolset + opt-in Desktop Security page | Repository security review: threat model, parallel subagents, evidence-backed findings, optional test confirmation. Needs Hermes 0.21.5+; `hermes plugins install hermes-security --enable` |
+| [claude-subscription-directsdk](https://hermes-agent.nousresearch.com/docs/plugins/claude-subscription-directsdk) | model provider, no UI | Experimental provider that runs Hermes turns on a Claude Pro/Max subscription through the official Claude Code CLI. Needs Hermes 0.21.4+ and `claude auth login`; `hermes plugins install claude-subscription-directsdk` |
 
 ### Memory Wiki
 

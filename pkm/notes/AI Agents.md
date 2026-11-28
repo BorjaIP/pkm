@@ -58,6 +58,9 @@ AI agent features three key characteristics:
 | [OpenKB](https://github.com/VectifyAI/OpenKB) | CLI that compiles raw documents into an interlinked, LLM-maintained Markdown wiki |
 | [Herdr](https://herdr.dev/) | Open-source agent-centric environment for Claude Code and Codex: agents keep running when the window closes, with customizable layouts and mods. See [[Herdr]] |
 | [Sim](https://github.com/simstudioai/sim)                                                | Collaborative low-code workspace to build, deploy and monitor AI agents and workflows                                                                                     |
+| [Orca](https://github.com/stablyai/orca) | IDE for working with a fleet of coding agents (Claude Code, Grok Bot) in one workspace |
+| [agentic-code-reviewer](https://github.com/richhaase/agentic-code-reviewer) | CLI that runs parallel AI code reviews across agent CLIs and aggregates the findings |
+| [gemini-api-cli](https://github.com/google-gemini/gemini-api-cli) | Single `gemini-api` binary that gives Codex, Claude Code, Hermes or any shell-capable agent access to Gemini models and managed agents |
 
 For the concepts behind the memory tools above (Honcho, mem0, Hindsight, AgentMemory...), see the survey [[Memory in the Age of AI Agents]]. Practical guides: [[What Is Agent Memory - A Complete Guide]] and [[GBrain Review - An Honest Assessment of Garry Tan's Brain]].
 
@@ -68,3 +71,7 @@ Harness choice for coding agents (cost versus success across Claude Code, Codex 
 ## Agent Skills
 
 Skills are now collected in [[Agent Skills]].
+
+## Articles
+
+- [[OpenWorks - AI support network for small businesses]] — OpenAI pays practitioners to embed in local businesses: $8,000/month stipend, US-only pilot.

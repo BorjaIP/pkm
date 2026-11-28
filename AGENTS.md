@@ -64,6 +64,15 @@ What she must not do:
 - Do not edit infrastructure (`quartz/`, `.github/`, `Dockerfile`, `.claude/`, `AGENTS.md`) unless Borja asks. The script only commits `pkm/`.
 - If the sync fails (rebase conflict, rejected push, possible secret), tell Borja and stop. Never force-push, `git reset --hard` or rewrite history.
 
+## Shared operational memory (Claude Code and Hermes)
+
+Every agent that changes Borja's machines, homelab, network, devices, projects or configurations follows one contract: **consult the vault before acting, record the work after**.
+
+- Entry point: `pkm/private/claude-code/index.md` (contract and map of the operational notes). Operational notes live in `pkm/private/homelab/`, `pkm/private/projects/<slug>/project.md`, `pkm/private/devices/` and `pkm/private/domotica/`.
+- Claude Code writes one session record per session in `pkm/private/claude-code/sessions/` and appends a `claude-code` entry to `pkm/wiki/log.md`. Hermes reads these records before touching the same systems, and Claude Code reads Hermes' private notes in the same way.
+- On Claude Code the rule is enforced by the user's global `CLAUDE.md` and the `second-brain` user skill.
+- These paths are private (git-ignored). Never copy their content into public notes.
+
 ## Development Commands
 
 ```bash

@@ -57,6 +57,10 @@ tags:
 | [Hex](https://github.com/anomalyco/hex) | Local voice dictation for Mac, Windows and Linux: hold a shortcut, speak, text is pasted on-device |
 | [Nietzschian Debugger](https://github.com/DilawarShafiq/nietzschian-debugger) | Python CLI that asks an LLM for probing questions instead of fixes, so you find the bug yourself |
 | [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | Generates short videos from a topic: AI script, stock footage, voiceover, subtitles and editing |
+| [SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) | Database that replaces the server: client and server logic run inside the database |
+| [Defuddle](https://github.com/kepano/defuddle) | CLI that extracts clean Markdown from a web page, locally and free: `npm i -g defuddle`, then `defuddle parse <url> --md`. Reaches pages `web_extract` renders badly, including Zalando product cards |
+| [Obsidian Connectors](https://obsidian.md/help/connectors) | Official Agent Skills from Obsidian (Markdown, Bases, Canvas, CLI, Headless, Defuddle, Knap). Format knowledge only; the CLI needs a running desktop app and Headless needs a paid Sync plan |
+| [Senior Frontend](https://www.aitmpl.com/component/skills/development/senior-frontend) | Agent skill for UI work, MIT, 6 files (v2.0.0). Reuses the project's components and tokens, designs every state (loading, empty, error, long content), keyboard and screen-reader support, phone width, then verifies in a real browser with a bundled Playwright checker (`check_ui.mjs`: 375/1280 px screenshots, console errors, horizontal overflow, unlabelled controls, Tab focus order, axe-core WCAG 2.2). Install: `npx claude-code-templates@latest --skill development/senior-frontend` |
 
 - [Trend repositories](https://trendshift.io/)
 - [Roadmap.sh](https://github.com/kamranahmedse/developer-roadmap)
@@ -71,3 +75,4 @@ tags:
 ## Documentation
 
 - [Docusaurus](https://docusaurus.io/)
+- [Pele](https://pele.run/) - Mermaid diagrams rendered to themeable SVG, a small JS library (`npm install pele`)

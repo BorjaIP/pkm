@@ -24,6 +24,7 @@ alternative_to:
 | [Edgeshark](https://github.com/siemens/edgeshark)                         | Discover and capture container network                        |
 | [Skopeo](https://github.com/containers/skopeo)                            | Work with remote images registries                            |
 | [Dockerc](https://github.com/NilsIrl/dockerc)                             | Container image to single executable compiler                 |
+| [Kiri](https://github.com/libracoder/kiri) | Lightweight Rust replacement for Docker Desktop that runs images with the existing `docker` CLI, Compose and buildx |
 Deploy multiple dockers with [[Docker Compose]]
 # Articles/Talks
 

@@ -13,3 +13,7 @@ Data engineers are responsible for building [[Data Orchestration|data pipelines]
 
 | Tool/Resource                                                                               | Description                                                   |
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+
+## Articles
+
+- [[How to structure your data transformations]] — Clean/Prep/Core/Mart: four layers inside the transformation code, each reading only the one below.

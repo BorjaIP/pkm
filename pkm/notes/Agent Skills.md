@@ -30,6 +30,8 @@ Agent Skills are self-contained folders (a `SKILL.md` plus scripts and resources
 | [planning-with-files](https://github.com/OthmanAdi/planning-with-files) | Claude Code skill that implements persistent markdown-based planning using a three-file pattern (task_plan.md, findings.md, progress.md) to maintain structured task tracking across context resets. |  |
 | [eidos](https://github.com/agenticnotetaking/eidos) | Claude Code plugin that keeps Markdown specs and code in sync for spec-driven development | `/plugin marketplace add agenticnotetaking/eidos` then `/plugin install eidos@eidos` |
 | [ponytail](https://github.com/DietrichGebert/ponytail) | Skill that makes AI coding agents write minimal code, favoring reuse over extra features | `/plugin marketplace add DietrichGebert/ponytail` then `/plugin install ponytail@ponytail` |
+| [untangle-codebase](https://github.com/caldoai/skills/blob/main/skills/untangle-codebase/SKILL.md) | Manual-invocation skill that refactors a whole codebase in one pass: lists hidden links, needless links and surplus code, redesigns, fixes and repeats with subagents. |  |
+| [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Chrome's skills that embed web platform expertise, best practices and browser compatibility data in coding agents, steering them away from legacy patterns; ships the `modern-web-guidance` CLI to search and retrieve guides | `npx modern-web-guidance@latest install` |
 
 ## Design and frontend
 
@@ -41,6 +43,16 @@ Agent Skills are self-contained folders (a `SKILL.md` plus scripts and resources
 | [frontend-slides](https://github.com/zarazhangrui/frontend-slides)  | Skill that generates HTML slide presentations from scratch or converts PowerPoint files                               | `/plugin marketplace add https://github.com/zarazhangrui/frontend-slides` then `/plugin install frontend-slides@frontend-slides` |
 | [anatomy](https://github.com/wheresryan22/anatomy)                  | Agent skill that explains a technical idea as an interactive isometric figure (SVG, WebGL)                            | `npx skills add wheresryan22/anatomy -g -a claude-code`                                                                          |
 | [archify](https://github.com/tt-a1i/archify)                        | Agent skill that turns an idea, plan or codebase into an interactive architecture diagram                             | `npx skills add tt-a1i/archify -g`                                                                                               |
+| [senior-frontend](https://www.aitmpl.com/component/skills/development/senior-frontend) | Skill for building and reviewing UI code: reuses project components, covers every UI state, accessibility and phone layouts, and verifies in a browser | `npx claude-code-templates@latest --skill development/senior-frontend` |
+
+## Diagrams and Obsidian visuals
+
+| Skill | Description | Install |
+| ----- | ----------- | ------- |
+| [axton-obsidian-visual-skills](https://github.com/axtonliu/axton-obsidian-visual-skills) | Pack of three: `excalidraw-diagram` (v1.2.1, three output modes — Obsidian `.md`, standard `.excalidraw`, animated `.excalidraw` — and a design system: Excalifont, minimum sizes, semantic palette, 1200×800 canvas), `mermaid-visualizer` and `obsidian-canvas-creator` (JSON Canvas). MIT, 3.7k stars. | `/plugin marketplace add axtonliu/axton-obsidian-visual-skills` |
+| [obsidian-skills (zpankz)](https://github.com/zpankz/obsidian-skills) | **Same `excalidraw-diagram` file, same version 1.2.1** — a republication of the pack above, not a second skill. Useful only as an `npx skills add` entry point. Note this is a different repo from kepano's `obsidian-skills`. | `npx skills add https://github.com/zpankz/obsidian-skills --skill excalidraw-diagram` |
+
+How this vault uses them: one `.excalidraw.md` per topic in `private/diagrams/`, edited in place and never duplicated. The cross-agent contract (format, design rules, verification) is in `.claude/WIKI.md` at the repository root.
 
 ## Domain-specific
 
@@ -53,6 +65,19 @@ Agent Skills are self-contained folders (a `SKILL.md` plus scripts and resources
 | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | Claude Code skill bundle for bug hunting and red-team work | `/plugin install claude-bughunter@elementalsouls` |
 | [academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | Claude Code skills for academic research, writing, peer review and revision | `/plugin install academic-research-skills` |
 | [personal-os-skills](https://github.com/ArtemXTech/personal-os-skills) | Claude Code skills linking Obsidian with meeting notes, voice dictation, tasks and NotebookLM | `/plugin marketplace add ArtemXTech/personal-os-skills` |
+
+## Code migration and performance
+
+| Skill | Description | Install |
+| ----- | ----------- | ------- |
+| [migrate-to-rust](https://github.com/google/skills/tree/main/skills/developers/migrate-to-rust) | Google's skill (v1.0.0, Apache-2.0) that clones and analyses a legacy codebase (C++, Fortran, Java, Python, C, Shell, from a GitHub URL or a local path) and migrates it to `#![forbid(unsafe_code)]` Rust: architectural blueprint, SoA/SIMD kernels, `cargo test` + `proptest` with a bounded 5-iteration self-healing loop, A/B differential parity across seeds, LLVM PGO (`llvm-profdata`, `lto = "fat"`), and a `migration_telemetry.json` ledger that renders an interactive HTML infographic. Ships `scripts/telemetry.py` (11 subcommands) and `references/pgo_and_telemetry_guide.md`. Part of the broader [google/skills](https://github.com/google/skills) collection. | Copy the skill folder to `~/.hermes/skills/software-development/` (installed on lilith) or `npx skills add https://github.com/google/skills` |
+
+Two things worth knowing before running it: its frontmatter description is 876 characters, so it has to be cut to the 60-character index limit and the long version moved into a *When to Use* section; and it needs a Rust toolchain, which lilith does not have (`rustc` and `cargo` are absent), so the migration itself has to run on the PC or after installing `rustup`.
+
+## Articles
+
+- [[How Uber Evals 1 Million Agent Skill Invocations a Month]] — Uber's marketplace at 5,000+ skills and 1M invocations/month: tiers, `aifx`, linter, evals, cost per invocation and agent-filed papercuts.
+- [[Ralph Wiggum - the Claude Code loop that keeps going]] — the Stop-hook pattern that turns one prompt into a bounded loop: completion promise plus iteration cap.
 
 ---
 Related: [[AI Agents]], [[Claude]], [[OpenClaw]], [[Data Engineering]], [[Software Design Methodology]], [[Obsidian]]

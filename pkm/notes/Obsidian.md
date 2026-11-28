@@ -32,6 +32,8 @@ inspiration for create plugins in obsidian
 | [second-brain-starter](https://github.com/coleam00/second-brain-starter) | Claude Code skill that turns a requirements template into a nine-phase plan for a proactive personal assistant: memory files, session hooks, hybrid keyword and vector search, a heartbeat, and four proactivity levels. A planning aid rather than an implementation |
 | [obsidian-skills](https://github.com/kepano/obsidian-skills) | Reference skills by Obsidian's CEO for Obsidian Markdown, Bases, JSON Canvas, the CLI and Defuddle. Listed in [[Agent Skills]] |
 
+- [awesome-obsidian](https://github.com/kmaasrud/awesome-obsidian) — curated list of themes, plugins, CSS snippets and external tools for Obsidian
+
 ## Second Brain patterns worth borrowing
 
 Ideas collected from the projects above that apply to any vault an AI agent also writes to. Treat each as a candidate to test, not a feature to switch on.

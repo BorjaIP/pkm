@@ -30,6 +30,8 @@ Key features of MCP include:
 | [GitNexus](https://github.com/abhigyanpatwari/GitNexus)                      | Zero-server code intelligence engine that precomputes codebase knowledge graphs for AI agents (Claude Code, Cursor); supports blast radius analysis and breaking change prevention via MCP or in-browser UI. |
 | [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) | Local MCP server in C that indexes a repo into a SQLite knowledge graph for callers, call paths and semantic search |
 | [context-mode](https://github.com/mksglu/context-mode)                       | MCP server that reduces context window bloat by sandboxing tool outputs and maintaining session continuity through SQLite-backed event tracking and FTS5 search. Claims up to 98% context savings.           |
+| [exa-mcp-server](https://github.com/exa-labs/exa-mcp-server) | Exa MCP server for web search, content fetching and multi-step research |
+| [es-ine/mcp](https://github.com/es-ine/mcp) | MCP server over Spain's INE (Instituto Nacional de Estadística) public JSON API, so any MCP-capable assistant can query official statistics |
 # Chrome DevTools MCP
 
 `chrome-devtools-mcp` lets coding agents (Claude, Cursor, Copilot, …) control and inspect a live Chrome browser via [Chrome DevTools](https://github.com/ChromeDevTools/devtools-frontend) and [Puppeteer](https://github.com/puppeteer/puppeteer).
