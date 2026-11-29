@@ -6,6 +6,8 @@ aliases:
 tags:
   - programming-languages
   - python
+verified: 2026-11-28
+
 ---
 Python is a high-level, interpreted programming language known for its simplicity, readability, and versatility. Created by Guido van Rossum and first released in 1991, Python emphasizes code readability with its clean, easy-to-understand syntax, making it ideal for both beginners and experienced developers. Python supports multiple programming paradigms, including object-oriented, procedural, and functional programming, and has a vast ecosystem of libraries and frameworks that extend its functionality.
 
@@ -53,6 +55,7 @@ Python is a high-level, interpreted programming language known for its simplicit
 | [VPS-audit](https://github.com/vernu/vps-audit)                               | Lightweight, dependency-free bash script for security, performance auditing and infrastructure monitoring of Linux servers |
 | [Dependency Injector](https://github.com/ets-labs/python-dependency-injector) | Dependency injection framework for Python                                                                                  |
 | [Litestar](https://github.com/litestar-org/litestar)                          | Production-ready, Light, Flexible and Extensible ASGI API framework                                                        |
+| [[Reflex]] | Write a full-stack web app in pure Python, compiled to a React frontend |
 # Articles/Talks
 
 - [Libraries - Best of Python](https://github.com/ml-tooling/best-of-python)

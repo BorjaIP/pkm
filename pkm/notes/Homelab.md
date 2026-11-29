@@ -5,6 +5,8 @@ aliases:
 tags:
   - homelab
   - linux
+verified: 2026-11-28
+
 ---
 
 | Tool                                                            | Description                                                                                                                    |
@@ -34,6 +36,8 @@ tags:
 | [Firefly-iii](https://github.com/firefly-iii/firefly-iii)       | Firefly III: a personal finances manager                                                                                       |
 | [pangolin](https://github.com/fosrl/pangolin)                   | Identity-aware VPN and proxy for remote access to anything, anywhere.                                                          |
 | [lidify](https://github.com/Chevron7Locked/lidify)              | Lidify is built for music lovers who want the convenience of streaming services without sacrificing ownership of their library |
+| [9drive](https://github.com/zenhosta/9drive) | Storage gateway that pools several Google Drive accounts into one dashboard and routes each upload to the account with free quota |
+| [Psysonic](https://www.psysonic.de/) | Desktop music client built around Navidrome/Subsonic servers |
 
 ## Inspiration
 

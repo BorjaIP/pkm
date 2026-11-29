@@ -71,6 +71,10 @@ now neither has (4.1.x / 2.3.0 are both pre-stateless-era). Treat the items belo
 5. **Low priority, cheap when available**: `server/discover` and `CacheableResult` ttl hints — small
    wins, no design risk, just wait for SDK support.
 
+## Articles
+
+- [[Testing MCP Server Applications - A Three-Layer Test Pyramid]] — unit sobre las funciones `@mcp.tool()`, integración contra el servidor real y evals que afirman sobre qué herramienta eligió el LLM, en qué orden y con qué argumentos; Inspector solo valida herramienta → respuesta
+
 ## References
 
 - Spec changelog (2025-11-25 → 2026-07-28): `https://modelcontextprotocol.io/specification/2026-07-28/changelog.md`

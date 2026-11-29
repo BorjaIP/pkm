@@ -5,6 +5,8 @@ aliases:
 tags:
   - gpu
   - deep-learning
+verified: 2026-11-28
+
 ---
 
 | Tool/Framework                                         | Description                                                                                           |

@@ -8,6 +8,8 @@ tags:
   - co-anthropic
 part_of:
   - "[[LLM]]"
+verified: 2026-11-28
+
 ---
 > [!note] Second Brain note — not a Claude Code project file
 > This file is a personal knowledge base note about the Claude AI ecosystem.

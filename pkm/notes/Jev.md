@@ -48,5 +48,9 @@ uses:
 - The hermes-jev-skills repo itself reports that a Jev-digest handoff recalled less than a plain transcript, so its default hands off the whole dialogue.
 - Background: TypeSafe came out of stealth in September 2026 with a reported $40M seed ([Analytics Vidhya](https://www.analyticsvidhya.com/blog/2026/09/jev-explained/)).
 
+## Articles
+
+- [[Cut Your Agent Bill by 90 Percent With Jev and Kimi K3]] — four-bucket sort of agent steps, the three question primitives, the Jev → Kimi K3 cascade, thresholds per action, shadow week and what the published weak spots are
+
 ---
 Related: [[Hermes]], [[AI Agents]], [[Agent Skills]], [[LLM]], [[Terminal]]

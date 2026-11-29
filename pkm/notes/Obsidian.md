@@ -4,6 +4,8 @@ created: Wednesday 23rd April 2025 22:30
 aliases: 
 tags:
   - tools
+verified: 2026-11-28
+
 ---
 
 # Commands
@@ -31,6 +33,7 @@ inspiration for create plugins in obsidian
 | [obsidian-second-brain](https://github.com/eugeniughelbur/obsidian-second-brain) | Persistent agent memory kept as plain Markdown in the vault, with builds for Claude Code, Codex, Hermes and others. 48 commands, a freshness rule for stored facts (OKM), optional semantic search, scheduled agents, and Crew, a shared one-line-per-job logbook. For Hermes use the skills build; do not run `hermes plugins install` on the repo URL |
 | [second-brain-starter](https://github.com/coleam00/second-brain-starter) | Claude Code skill that turns a requirements template into a nine-phase plan for a proactive personal assistant: memory files, session hooks, hybrid keyword and vector search, a heartbeat, and four proactivity levels. A planning aid rather than an implementation |
 | [obsidian-skills](https://github.com/kepano/obsidian-skills) | Reference skills by Obsidian's CEO for Obsidian Markdown, Bases, JSON Canvas, the CLI and Defuddle. Listed in [[Agent Skills]] |
+| [claude-obsidian](https://github.com/agricidaniel/claude-obsidian) | Self-organising AI second brain for Obsidian + Claude Code: reads a dropped source, links it and files it into the graph (Karpathy's LLM Wiki pattern) |
 
 - [awesome-obsidian](https://github.com/kmaasrud/awesome-obsidian) — curated list of themes, plugins, CSS snippets and external tools for Obsidian
 

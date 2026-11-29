@@ -5,6 +5,8 @@ aliases:
 tags:
   - observability
   - devops
+verified: 2026-11-28
+
 ---
 **Observability** is the ability to assess a system’s current state based on the data it produces. Typically executed by dedicated software tools, observability helps developers gain end-to-end real-time visibility of their distributed infrastructure. It enables them to **monitor key performance indicators and metrics, troubleshoot and debug applications and networks, detect anomalies, identify patterns or trends, and address issues** before they impact the bottom line.
 
@@ -22,6 +24,7 @@ Blending [AIOps](https://middleware.io/blog/how-generative-ai-can-transform-obse
 | [Node exporter](https://github.com/prometheus/node_exporter)    | Exporter for machine metrics (Prometheus)                                                                          |
 | [DCGM exporter](https://github.com/NVIDIA/dcgm-exporter)        | NVIDIA GPU metrics exporter for Prometheus leveraging DCGM                                                         |
 | [Checkmate](https://github.com/bluewave-labs/checkmate)         | Open-source, self-hosted tool designed to track and monitor server hardware, uptime, response times, and incidents |
+| [PostHog](https://posthog.com/) | Product analytics, session replay, feature flags and experiments, self-hostable or cloud |
 # Logs
 
 [Logs](https://middleware.io/product/log-monitoring/) are records of each individual event that happens within an application during a particular period, with a timestamp to indicate when the event occurred. They help reveal unusual behaviors of components in a microservices architecture.

@@ -5,6 +5,8 @@ aliases:
 tags:
   - linux
   - os
+verified: 2026-11-28
+
 ---
 Linux® is an [open source](https://www.redhat.com/en/topics/open-source/what-is-open-source) operating system (OS). An [operating system](https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux) is the software that directly manages a system’s hardware and resources, like CPU, memory, and [storage](https://www.redhat.com/en/topics/data-storage/software-defined-storage). The OS sits between applications and hardware and makes the connections between all of your software and the physical resources that do the work.
 
@@ -13,6 +15,9 @@ Linux® is an [open source](https://www.redhat.com/en/topics/open-source/what-is
 | [Libreboot](https://libreboot.org/)         | Freedoms boot fimeware       |
 | [Lutris](https://lutris.net/)               | Play all your games on Linux |
 | [Bling](https://github.com/BlingCorp/bling) | Utilities for AwesomeWM      |
+| [minflair](https://github.com/t4lentles5/minflair) | Modular Hyprland desktop environment for Arch with Quickshell and system-wide dynamic theming |
+| [LinPad OS](https://linpados.com/) | Linux distribution packaged for iPad hardware, with desktop apps and a terminal |
+| [[Nix]] | Purely functional package manager and NixOS: reproducible builds, declarative systems |
 
 - See also [[Terminal]] for terminal emulators and TUI file managers.
 # Distribution

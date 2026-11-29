@@ -7,6 +7,8 @@ tags:
   - ml
 part_of:
   - "[[Artificial Intelligence]]"
+verified: 2026-11-28
+
 ---
 **Natural language processing** (NLP) is a form of [[Artificial Intelligence]] that allows computers to understand human language, whether it be written, spoken, or even scribbled.
 

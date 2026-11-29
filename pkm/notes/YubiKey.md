@@ -10,6 +10,8 @@ part_of:
   - "[[Security]]"
 related:
   - "[[IAM]]"
+verified: 2026-11-28
+
 ---
 A **YubiKey** is a hardware security key from Yubico. It holds secrets that never leave the device and proves you are you by touch, so a stolen password or a phishing page is not enough to get into an account. One key exposes several independent applications over USB and NFC.
 
@@ -24,6 +26,7 @@ A **YubiKey** is a hardware security key from Yubico. It holds secrets that neve
 | PIV | Smart-card certificates for login, TLS client auth and SSH | Yes |
 | Yubico OTP | One-time password typed as a keyboard | No |
 | HMAC challenge-response | Secret used by tools such as KeePassXC to unlock a database | n/a |
+| [YubiKey-Guide](https://github.com/drduh/YubiKey-Guide) | Community guide to hardening GnuPG and SSH with a YubiKey: offline master key, touch policy, backup and recovery | No |
 
 ## Setup basics
 

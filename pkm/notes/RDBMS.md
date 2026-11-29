@@ -8,6 +8,8 @@ tags:
   - sql
 part_of:
   - "[[Databases]]"
+verified: 2026-11-28
+
 ---
 RDBMS stands for Relational Database Management System used to maintain a relational database. RDBMS is the basis for all modern database systems:
 

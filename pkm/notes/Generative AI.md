@@ -8,6 +8,10 @@ tags:
   - llm
 part_of:
   - "[[Artificial Intelligence]]"
+verified: 2026-11-28
+relations:
+  - "part-of: [[Artificial Intelligence]]"
+
 ---
 **Generative AI** is a type of [[Artificial Intelligence]] that can produce content such as audio, text, code, video, images, and other data. Whereas traditional AI algorithms may be used to identify patterns within a training data set and make predictions, generative AI uses [[Machine Learning]] algorithms to create outputs based on a training data set. 
 # Foundation Models
@@ -121,3 +125,13 @@ AI models that understand and generate across **multiple types of data** simulta
 # [[RAG]] (Retrieval-Augmented Generation)
 
 # MCP ()
+
+## Articles
+
+- [[Compositional Foundation Models for Hierarchical Planning]] — CFM (Compositional Foundation Models) composes a language model, a video diffusion model, and an action diffusion model...
+- [[Foundational Models Defining a New Era in Vision - A Survey and Outlook]] — This survey maps the shift from task-specific computer vision models to general-purpose vision foundation models...
+- [[Multimodal Foundation Models - From Specialists to General-Purpose Assistants]] — This survey traces the evolution of multimodal AI from task-specific specialists to general-purpose multimodal...
+- [[On the Opportunities and Risks of Foundation Models]] — The Stanford CRFM report that coined the term "foundation model" systematically analyzes opportunities across...
+- [[PaLI-3 Vision Language Models - Smaller, Faster, Stronger]] — PaLI-3 shows that independently applying contrastive pre-training to a ViT-G vision encoder before joint...
+- [[Q-Bench - a benchmark for general-purpose foundation models on low-level vision]] — Q-Bench introduces two datasets — LLVisionQA and LLDescribe — that expose a systematic gap between current multimodal...
+- [[VisionLLM - Large Language Model is also an Open-Ended Decoder for Vision-Centric Tasks]] — VisionLLM unifies detection, segmentation, captioning, and VQA under a single LLM autoregressive decoder by expressing...

@@ -12,6 +12,10 @@ part_of:
 alternative_to:
   - "[[Cloud Formation]]"
   - "[[KCL]]"
+verified: 2026-11-28
+relations:
+  - "implements: [[IaC]]"
+
 ---
 
 | Tool                                                     | Description                                                          |

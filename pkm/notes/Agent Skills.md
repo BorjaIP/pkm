@@ -8,6 +8,8 @@ tags:
   - ai
 part_of:
   - "[[AI Agents]]"
+verified: 2026-11-28
+
 ---
 Agent Skills are self-contained folders (a `SKILL.md` plus scripts and resources) that an AI coding agent loads on demand for specialized tasks. They work across Claude Code, Codex, Cursor and others. Install with `npx skills add <repo>` or as a Claude Code plugin; see [[Claude]] for the marketplace flow and [[AI Agents]] for the wider tooling.
 
@@ -31,6 +33,8 @@ Agent Skills are self-contained folders (a `SKILL.md` plus scripts and resources
 | [eidos](https://github.com/agenticnotetaking/eidos) | Claude Code plugin that keeps Markdown specs and code in sync for spec-driven development | `/plugin marketplace add agenticnotetaking/eidos` then `/plugin install eidos@eidos` |
 | [ponytail](https://github.com/DietrichGebert/ponytail) | Skill that makes AI coding agents write minimal code, favoring reuse over extra features | `/plugin marketplace add DietrichGebert/ponytail` then `/plugin install ponytail@ponytail` |
 | [untangle-codebase](https://github.com/caldoai/skills/blob/main/skills/untangle-codebase/SKILL.md) | Manual-invocation skill that refactors a whole codebase in one pass: lists hidden links, needless links and surplus code, redesigns, fixes and repeats with subagents. |  |
+| [security-audit-skill](https://github.com/cloudflare/security-audit-skill) | Cloudflare's skill for multi-phase security audits that produce independently verified, machine-readable findings |  |
+| [thermo-nuclear-code-quality-review](https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/thermo-nuclear-code-quality-review/SKILL.md) | Cursor's skill for a deliberately harsh code-quality review pass over a diff or module |  |
 | [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Chrome's skills that embed web platform expertise, best practices and browser compatibility data in coding agents, steering them away from legacy patterns; ships the `modern-web-guidance` CLI to search and retrieve guides | `npx modern-web-guidance@latest install` |
 
 ## Design and frontend

@@ -8,6 +8,8 @@ tags:
   - docker
 part_of:
   - "[[Docker]]"
+verified: 2026-11-28
+
 ---
 **Docker Compose** is a tool for defining and running multi-container [[Docker]] applications. Key features:
 

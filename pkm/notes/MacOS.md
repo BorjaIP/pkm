@@ -5,6 +5,8 @@ aliases:
 tags:
   - os
   - tools
+verified: 2026-11-28
+
 ---
 
 | Tool/Framework                                                    | Description                                                               |
@@ -22,6 +24,9 @@ tags:
 | [osx-us-altgr-intl](https://github.com/xv0x7c0/osx-us-altgr-intl) | US keymap with altgr-intl variant for OSX                                 |
 | [BackgroundMusic](https://github.com/kyleneideck/BackgroundMusic) | macOS audio utility: automatically pause your music, set individual apps  |
 | [Tome](https://github.com/Gremble-io/Tome)                        | Local meeting transcription to Obsidian vault; no cloud, no API keys      |
+| [Insomnia](https://github.com/krishhgg/Insomnia) | Menu-bar app that keeps a MacBook awake with the lid closed, aimed at timed agent sessions |
+| [apple/container](https://github.com/apple/container) | Swift tool that runs Linux containers on Apple silicon using lightweight virtual machines |
+| [[iOS]] | Apple's mobile OS: apps, shortcuts and how it connects to macOS |
 
 # Commands
 

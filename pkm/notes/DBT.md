@@ -6,6 +6,11 @@ tags:
   - data-engineering
   - etl
   - sql
+verified: 2026-11-28
+relations:
+  - "uses: [[SQL]]"
+  - "part-of: [[Data Engineering]]"
+
 ---
 
 # Structure

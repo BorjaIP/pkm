@@ -8,6 +8,8 @@ tags:
   - devops
 part_of:
   - "[[DevOps]]"
+verified: 2026-11-28
+
 ---
 
 - [[Jenkins SSH Pipeline Steps]]

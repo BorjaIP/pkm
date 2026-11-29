@@ -6,6 +6,8 @@ aliases:
 tags:
   - db
   - sql
+verified: 2026-11-28
+
 ---
 A **database** is an organized collection of structured data that is stored and managed in a way that allows easy access, retrieval, manipulation, and updating. It typically stores data in tables, rows, and columns, and it can be designed to handle large amounts of data efficiently.
 
@@ -40,5 +42,6 @@ In short, a database is the physical container of data, whereas a DBMS (Database
 
 ## Time series ([[TSDB]])
 
+## Articles
 
-
+- [[The Bloom Filter - How Big Tech Avoids Expensive Database Lookups]] — A Bloom filter is a compact probabilistic set that answers only "definitely not present" or "maybe present", so a...

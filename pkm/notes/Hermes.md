@@ -8,6 +8,8 @@ tags:
   - agents
 part_of:
   - "[[AI Agents]]"
+verified: 2026-11-28
+
 ---
 **Hermes Agent** is the open-source, self-hosted personal AI agent built by [Nous Research](https://nousresearch.com). Its defining trait is a built-in learning loop: it curates its own memory, auto-generates skills after complex tasks, improves those skills during use and searches its own past conversations. It runs the same agent core across a CLI, a messaging gateway, a TUI and an Electron desktop app, and it is extended through **plugins and skills** rather than by growing the core.
 

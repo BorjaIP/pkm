@@ -7,6 +7,10 @@ tags:
   - orchestration
 part_of:
   - "[[Data Orchestration]]"
+verified: 2026-11-28
+relations:
+  - "part-of: [[Data Orchestration]]"
+
 ---
 [Apache Airflow](https://airflow.apache.org/docs/apache-airflow/stable/) (or simply Airflow) is a platform to programmatically author, schedule, and monitor workflows.
 

@@ -7,6 +7,11 @@ tags:
   - k8s
   - container
   - devops
+verified: 2026-11-28
+relations:
+  - "part-of: [[DevOps]]"
+  - "uses: [[Containers]]"
+
 ---
 **Kubernetes** is a portable, extensible, open source platform for managing containerized workloads and services, that facilitates both declarative configuration and automation. It has a large, rapidly growing ecosystem. Kubernetes services, support, and tools are widely available.
 
@@ -48,6 +53,8 @@ tags:
 | [Trident](https://github.com/NetApp/trident)                                          | Storage orchestrator for containers                                                           |
 | [Chaos-mesh](https://github.com/chaos-mesh/chaos-mesh)                                | A Chaos Engineering Platform for Kubernetes.                                                  |
 | [Kubectl-ai](https://github.com/GoogleCloudPlatform/kubectl-ai)                       | AI-powered kubectl plugin that generates and applies Kubernetes manifests using natural language |
+| [llm-d](https://github.com/llm-d/llm-d) | Distributed inference stack that schedules LLM serving on Kubernetes with KV-cache awareness and disaggregated prefill/decode |
+| [[Freelens]] | Open-source desktop UI for Kubernetes clusters, the community continuation of Lens |
 
 # Articles/Talks
 

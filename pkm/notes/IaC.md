@@ -5,6 +5,8 @@ aliases:
 tags:
   - iac
   - devops
+verified: 2026-11-28
+
 ---
 **Infrastructure as Code** (IaC) is the managing and provisioning of infrastructure through code instead of through manual processes.
 

@@ -7,6 +7,8 @@ tags:
   - security
 part_of:
   - "[[AWS]]"
+verified: 2026-11-28
+
 ---
 Identity and Access Management (IAM) provides fine-grained access control across all of AWS. With IAM, you can control access to services and resources under specific conditions. Use IAM policies to manage permissions for your workforce and systems to ensure [least privilege](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege). 
 ### Tips

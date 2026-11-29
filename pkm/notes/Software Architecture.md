@@ -4,6 +4,8 @@ created: Saturday 12th April 2025 00:26
 aliases: 
 tags:
   - architecture
+verified: 2026-11-28
+
 ---
 **Software architecture** is the high-level structure of a software system that defines its organization, components, relationships, and principles governing its design and evolution. It serves as the blueprint for both the system and the project developing it, addressing both functional and quality requirements.
 

@@ -10,6 +10,10 @@ tags:
   - ai
 part_of:
   - "[[Artificial Intelligence]]"
+verified: 2026-11-28
+relations:
+  - "part-of: [[Artificial Intelligence]]"
+
 ---
 **Machine learning** is a subfield of [[Artificial Intelligence]] that uses algorithms trained on data sets to create models that enable machines to perform tasks that would otherwise only be possible for humans, such as categorizing images, analyzing data, or predicting price fluctuations.
 
@@ -391,3 +395,10 @@ Gradient boosting is effective in handling complex problems and large datasets. 
 
 - [Some Techniques To Make Your PyTorch Models Train (Much) Faster](https://sebastianraschka.com/blog/2023/pytorch-faster.html)
 - [Efficient PyTorch I/O library for Large Datasets, Many Files, Many GPUs](https://pytorch.org/blog/efficient-pytorch-io-library-for-large-datasets-many-files-many-gpus/)
+
+## Articles
+
+- [[DiT - Self-supervised Pre-training for Document Image Transformer]] — DiT applies BEiT-style masked image modeling to document images, achieving state-of-the-art on document classification...
+- [[High Performance IO For Large Scale Deep Learning]] — This paper identifies the I/O bottleneck as a primary cause of GPU underutilization in large-scale deep learning and...
+- [[Large Language Models Are Zero-Shot Time Series Forecasters]] — LLMTime demonstrates that GPT-3 and LLaMA-2 perform competitive zero-shot time series forecasting purely by treating...
+- [[PeaTMOSS - Mining Pre-Trained Models in Open-Source Software]] — PeaTMOSS mines 281,638 open-source GitHub projects linked to 14,296 HuggingFace models and finds that PTM adoption is...

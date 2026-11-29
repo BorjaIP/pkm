@@ -8,6 +8,8 @@ tags:
   - retrieval
   - vector-search
   - embeddings
+verified: 2026-11-28
+
 ---
 - https://medium.com/@csakash03/hybrid-search-is-a-method-to-optimize-rag-implementation-98d9d0911341
 - Type: article

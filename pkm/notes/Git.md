@@ -5,6 +5,8 @@ aliases:
 tags:
   - tools
   - git
+verified: 2026-11-28
+
 ---
 
 | Tool                                                   | Description                                                                                                                                                                  |

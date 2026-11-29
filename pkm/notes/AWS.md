@@ -6,6 +6,10 @@ aliases:
 tags:
   - cloud
   - aws
+verified: 2026-11-28
+relations:
+  - "part-of: [[Cloud]]"
+
 ---
 Amazon Web Services is a large web of offerings from [Amazon](https://notes.nicolevanderhoeven.com/Amazon) that are centered around the creation, deployment, maintenance, and operations of web applications.
 

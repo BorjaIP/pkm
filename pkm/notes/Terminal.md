@@ -5,6 +5,8 @@ aliases:
 tags:
   - linux
   - tools
+verified: 2026-11-28
+
 ---
 A **terminal emulator** is a program that replicates the function of a classic hardware text terminal, giving access to the operating system through a command-line interface. Modern terminal emulators add GPU acceleration, true-color support, ligatures, multiplexing, and plugin ecosystems on top of the classic shell experience. This note also covers **terminal file managers** — TUI tools for navigating the filesystem without leaving the terminal — and **terminal rendering tools** for rich content display in the shell.
 
@@ -23,3 +25,4 @@ A **terminal emulator** is a program that replicates the function of a classic h
 | [tuxedo](https://github.com/webstonehq/tuxedo)         | Keyboard-driven terminal UI and CLI for todo.txt files, with vim-style bindings |
 | [Herdr](https://herdr.dev/) | Agent-centric terminal environment for coding agents with persistent sessions and customizable layouts. See [[Herdr]] |
 | [cmux](https://github.com/manaflow-ai/cmux) | Ghostty-based macOS terminal with vertical tabs and notifications for AI coding agents |
+| [[Tmux]] | Terminal multiplexer: sessions, windows and panes that survive a disconnect |

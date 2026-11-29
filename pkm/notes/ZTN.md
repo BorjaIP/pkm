@@ -16,3 +16,5 @@ tags:
 
 ![[ztn.png]]
 
+
+[[Wireguard]] — Modern VPN protocol: small codebase, kernel implementation, fast handshakes

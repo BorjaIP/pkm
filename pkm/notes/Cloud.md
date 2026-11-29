@@ -4,6 +4,8 @@ created: Sunday 23rd April 2023 17:34
 aliases: 
 tags:
   - cloud
+verified: 2026-11-28
+
 ---
 [[Cloud]] architecture helps provide a structure to cloud computing solutions, freeing businesses from any reliance on physical data centers and any other infrastructure. The right architecture **improves the business-customer relationship** by optimizing the user experience at the front end of the cloud computing solution while also optimizing back-end operations with servers, solutions, and storage.
 
@@ -34,3 +36,5 @@ tags:
 8. The best way to save money is by **preventing unnecessary asset creation**. Implement **asset management workflows and approval processes** to control resource allocation.
 9. Plan ahead—understand the cost implications of standing up resources. Estimate **network transit costs** and other variables. Effective cost management comes from **proper planning and proactive monitoring**, not reactive billing analysis.
 10. Managed services or A managed: you can use only one managed service, like a stable load balancer but keep in mind that a managed service can increase costs.
+
+[[XaaS]] — Anything-as-a-Service: IaaS, PaaS, SaaS, FaaS and what each one owns

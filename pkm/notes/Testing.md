@@ -18,3 +18,7 @@ tags:
 - **PyTest** – Python testing
 - **Postman** – API testing
 - **JMeter** – performance testing
+
+## Articles
+
+- [[Automated Unit Test Improvement using Large Language Models at Meta]] — TestGen-LLM improves existing human-written unit tests by proposing LLM-generated enhancements that pass a...

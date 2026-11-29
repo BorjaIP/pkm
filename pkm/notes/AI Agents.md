@@ -7,6 +7,11 @@ tags:
   - agents
 part_of:
   - "[[Artificial Intelligence]]"
+verified: 2026-11-28
+relations:
+  - "uses: [[MCP]]"
+  - "uses: [[LLM]]"
+
 ---
 Agentic [[Artificial Intelligence|AI]] refers to artificial intelligence capable of making decisions, planning, and adapting to new information in real time. AI agents learn and enhance their performance through feedback, utilizing advanced algorithms and sensory inputs to execute tasks and engage with their environments.
 
@@ -61,6 +66,15 @@ AI agent features three key characteristics:
 | [Orca](https://github.com/stablyai/orca) | IDE for working with a fleet of coding agents (Claude Code, Grok Bot) in one workspace |
 | [agentic-code-reviewer](https://github.com/richhaase/agentic-code-reviewer) | CLI that runs parallel AI code reviews across agent CLIs and aggregates the findings |
 | [gemini-api-cli](https://github.com/google-gemini/gemini-api-cli) | Single `gemini-api` binary that gives Codex, Claude Code, Hermes or any shell-capable agent access to Gemini models and managed agents |
+| [OpenBot](https://github.com/CopilotKit/openbot) | Open, self-hostable alternative to closed AI bots; plugs into any agent, model and tool |
+| [a2acode](https://github.com/kanywst/a2acode) | Serves any ACP coding agent (Claude Code, Codex, opencode) over the A2A protocol, preserving tool progress, file diffs and permission prompts |
+| [acpx](https://github.com/openclaw/acpx) | Headless CLI client for stateful ACP sessions (pre-1.0, Node ≥ 22.13); worth it mainly when driving 3+ vendors through one interface — see `private/claude-code/sessions/2026-10-09-baton-acp-and-agent-interop-review.md` |
+| [tuios](https://github.com/Gaurav-Gosain/tuios) | Terminal window manager for agents: tiling panes, workspaces, restart-proof sessions, one Inbox |
+| [substrate](https://github.com/agent-substrate/substrate) | Agent runtime for agent actors; the [[Agent platform of 2027 - blueprints from John Suh]] blueprint, made concrete |
+| [BMAD-METHOD](https://github.com/bmad-code-org/bmad-method) | Documented agile method with agent roles: analyst, PM, architect, dev, QA |
+| [openwiki](https://github.com/langchain-ai/openwiki) | LangChain CLI that writes and maintains agent documentation for a codebase |
+| [mcp-eval](https://github.com/lastmile-ai/mcp-eval) | Eval framework for MCP servers: asserts tool choice, call order, arguments and budgets |
+| [drawio-skill](https://github.com/Agents365-ai/drawio-skill) | Agent skill turning code, Terraform, SQL and OpenAPI into editable draw.io diagrams |
 
 For the concepts behind the memory tools above (Honcho, mem0, Hindsight, AgentMemory...), see the survey [[Memory in the Age of AI Agents]]. Practical guides: [[What Is Agent Memory - A Complete Guide]] and [[GBrain Review - An Honest Assessment of Garry Tan's Brain]].
 
@@ -74,4 +88,9 @@ Skills are now collected in [[Agent Skills]].
 
 ## Articles
 
+- [[Agent platform of 2027 - blueprints from John Suh]] — la capa de aplicación como sistema operativo agéntico: agentes como actores aislados, N agentes sobre M máquinas, sistema de ficheros POSIX con RBAC por directorio, conversación separada de sesión, bandeja de aprobaciones y workflows durables definidos en código
+- [[Claude Can Do All of This - Most People Have No Idea]] — recorrido por las features de producto de Claude (Projects, Memory, Chrome, Cowork, tareas programadas, Skills, CLAUDE.md, Claude Code) con un prompt usable por cada una; el tema real es persistencia: no repetir el contexto cada sesión
 - [[OpenWorks - AI support network for small businesses]] — OpenAI pays practitioners to embed in local businesses: $8,000/month stipend, US-only pilot.
+- [[Let It Flow Agentic Crafting on Rock and Roll Building the ROME Model]] — A comprehensive Agentic Learning Ecosystem (ALE) providing end-to-end infrastructure for training open-source agent...
+- [[Multi-Agent Memory from a Computer Architecture Perspective - Visions and Challenges Ahead]] — A position paper that treats multi-agent memory as a computer architecture problem instead of a prompt or database...
+- [[RestGPT - Connecting Large Language Models with Real-World RESTful APIs]] — RestGPT connects LLMs to real-world RESTful APIs through a coarse-to-fine planning loop — planner, API selector...

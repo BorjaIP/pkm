@@ -61,6 +61,12 @@ tags:
 | [Defuddle](https://github.com/kepano/defuddle) | CLI that extracts clean Markdown from a web page, locally and free: `npm i -g defuddle`, then `defuddle parse <url> --md`. Reaches pages `web_extract` renders badly, including Zalando product cards |
 | [Obsidian Connectors](https://obsidian.md/help/connectors) | Official Agent Skills from Obsidian (Markdown, Bases, Canvas, CLI, Headless, Defuddle, Knap). Format knowledge only; the CLI needs a running desktop app and Headless needs a paid Sync plan |
 | [Senior Frontend](https://www.aitmpl.com/component/skills/development/senior-frontend) | Agent skill for UI work, MIT, 6 files (v2.0.0). Reuses the project's components and tokens, designs every state (loading, empty, error, long content), keyboard and screen-reader support, phone width, then verifies in a real browser with a bundled Playwright checker (`check_ui.mjs`: 375/1280 px screenshots, console errors, horizontal overflow, unlabelled controls, Tab focus order, axe-core WCAG 2.2). Install: `npx claude-code-templates@latest --skill development/senior-frontend` |
+| [[FOSS]] | Free and open-source software: licences, communities, trade-offs |
+| [Nod](https://github.com/n8n-io/nod) | n8n's open-source personal agent (Apache-2.0, TypeScript on Node 24). Runs errands on real websites with its own sandboxed browser, keeps policy on the server instead of the prompt (trust check, Vault, payments, spending caps) and never hands credentials to the model. See [[Nod]] |
+| [ImageMagick](https://github.com/ImageMagick/ImageMagick) | CLI suite for 200+ image formats: convert, resize, composite, batch automate |
+| [Firecrawl](https://github.com/firecrawl/firecrawl) | Scraping and search API for agents: sites to Markdown, 550+ providers |
+| [Bulk Crap Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller) | Windows mass uninstaller: removes many apps at once and cleans leftovers |
+| [Ubuntu Asahi](https://ubuntuasahi.org/) | Ubuntu images for Apple Silicon Macs, native without a VM |
 
 - [Trend repositories](https://trendshift.io/)
 - [Roadmap.sh](https://github.com/kamranahmedse/developer-roadmap)
@@ -72,6 +78,7 @@ tags:
 
 - [Devdocs](https://devdocs.io/)
 - [Security List](https://security-list.js.org/#/)
+
 ## Documentation
 
 - [Docusaurus](https://docusaurus.io/)

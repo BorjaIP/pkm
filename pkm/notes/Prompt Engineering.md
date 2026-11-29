@@ -8,6 +8,10 @@ tags:
   - llm
 part_of:
   - "[[LLM]]"
+verified: 2026-11-28
+relations:
+  - "part-of: [[LLM]]"
+
 ---
 **Prompt Engineering** is the practice of **designing and refining input prompts** to optimize the output of generative AI models, especially large language models ([[LLM]]). It is a crucial skill that transforms raw model potential into useful, accurate, and task-specific results.
 
@@ -69,6 +73,10 @@ Breaking down a complex task into smaller prompts and then chaining the outputs 
 
 > First Prompt: “List some examples of Foundation Models in AI.”
 > Second Prompt: “Choose one of these models and explain its foundational role in AI development.”
+## Articles
+
+- [[Claude Can Do All of This - Most People Have No Idea]] — cinco marcos de rol listos para copiar (terapeuta CBT que pregunta, mentor duro, entrenador, ensayo de conversación difícil, abogado del diablo) y por qué el abogado del diablo es el que más cambia una decisión
+
 ## Role prompting
 
 Role prompting is a technique in prompt engineering that involves assigning a specific role to the gen AI model. This can help the model to generate more relevant and informative output, as the model can craft its responses to the specific role that it has been assigned.
@@ -297,3 +305,7 @@ Remember:
 - If you can't explain your code simply, it's probably too complex
 ```
 # Prompt management platform
+
+## Articles
+
+- [[Ask, and it shall be given - On the Turing completeness of prompting]] — A single finite-size Transformer is provably Turing-complete under prompting: for every computable function there...

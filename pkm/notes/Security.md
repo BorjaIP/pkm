@@ -5,6 +5,10 @@ aliases:
 tags:
   - security
   - tools
+verified: 2026-11-28
+relations:
+  - "part-of: [[DevOps]]"
+
 ---
 
 | Tool                                            | Description                                              |
@@ -20,6 +24,10 @@ tags:
 | [Bitwarden Agent Access SDK](https://bitwarden.com/products/secrets-manager/) | Just-in-time credential injection for agents with human approval and end-to-end encryption |
 | [Airgorah](https://github.com/martin-olivier/airgorah) | Linux GUI for auditing WiFi security: captures handshakes and PMKIDs, tests deauthentication; only for networks you own |
 | [ARTEX](https://github.com/BaaRai/ARTEX) | Self-hosted multi-agent offensive security: a planner explores, workers run real tools, and each finding stays bound to the assets and HTTP traffic that prove it |
+| [rea](https://github.com/morluto/rea) | Agent harness for reverse engineering: app behaviour, managed and Electron/JS internals down to native binaries |
+| [VeraCrypt](https://veracrypt.io/en/Downloads.html) | Open-source disk and container encryption with plausible deniability volumes; fork lineage of TrueCrypt |
+| [OSINT4ALL](https://start.me/p/L1rEYQ/osint4all) | Curated start.me page of OSINT/SOCMINT resources |
+| [[Flipper Zero]] | Portable multi-protocol tool for RFID, NFC, sub-GHz and IR, used for physical-security testing |
 # Secure Protocols
 ## TLS
 

@@ -5,6 +5,8 @@ aliases:
 tags:
   - data-engineering
   - security
+verified: 2026-11-28
+
 ---
 **Data governance** is the formal management of data assets within an organization through the combination of people, processes, and technology. It establishes a framework of policies, procedures, standards, and metrics that ensure data is used effectively, efficiently, securely, and in compliance with relevant regulations.
 
@@ -23,6 +25,7 @@ Effective data governance helps organizations reduce risks, improve decision-mak
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [OpenMetadata](https://github.com/open-metadata/OpenMetadata)              | OpenMetadata is a unified metadata platform for data discovery, data observability, and data governance powered by a central metadata repository |
 | [openmetadata-ingestion](https://pypi.org/project/openmetadata-ingestion/) | Ingestion Framework for OpenMetadata                                                                                                             |
+| [[Omop]] | OMOP common data model for observational health data: standard vocabularies and tables |
 # Metadata
 
 Metadata is "data about data" that provides context, meaning, and characteristics of data assets. In a data governance framework, metadata serves as a critical documentation layer that helps organizations understand, manage, and effectively use their data resources.

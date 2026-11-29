@@ -9,6 +9,10 @@ part_of:
   - "[[Kubernetes]]"
 alternative_to:
   - "[[Kustomize]]"
+verified: 2026-11-28
+relations:
+  - "part-of: [[Kubernetes]]"
+
 ---
 **Helm** is a tool for managing Charts. Charts are packages of pre-configured [[Kubernetes]] resources.
 

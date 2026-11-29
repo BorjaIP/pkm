@@ -78,3 +78,6 @@ This playbook installs the `tree` utility on all servers in the `web_servers` gr
 - [[Python]]
 - YAML
 
+## Articles
+
+- [[Ansible Lightspeed - A Code Generation Service for IT Automation]] — Ansible Lightspeed is a domain-specialized LLM service for IT automation that achieves 49% strong acceptance of...

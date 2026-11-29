@@ -9,6 +9,11 @@ tags:
 uses:
   - "[[VDB]]"
   - "[[LLM]]"
+verified: 2026-11-28
+relations:
+  - "part-of: [[LLM]]"
+  - "uses: [[VDB]]"
+
 ---
 **Retrieval-Augmented Generation** (RAG) is the process of optimizing the output of a large language model, so it references an authoritative knowledge base outside of its training data sources before generating a response. Large Language Models ([[LLM]]) are trained on vast volumes of data and use billions of parameters to generate original output for tasks like answering questions, translating languages, and completing sentences. RAG extends the already powerful capabilities of LLMs to specific domains or an organization's internal knowledge base, all without the need to retrain the model. It is a cost-effective approach to improving LLM output so it remains relevant, accurate, and useful in various contexts.
 
@@ -48,6 +53,11 @@ By combining ranks from different queries, we increase the chances that the most
 Enter Hypothetical Document Embeddings (HyDE), an innovative approach detailed in the paper titled [[Precise Zero-Shot Dense Retrieval without Relevance Labels]].
 
 The core hypothesis of HyDE is simple yet profound: when conducting a document search, using hypothetical answers might yield superior results compared to using the question itself.
+
+## Articles
+
+- [[MeMo - Memory as a Model]] — alternativa a RAG y a fine-tuning: un modelo de memoria separado que se entrena con el corpus nuevo mientras el LLM base queda congelado, sin perder acceso a modelos cerrados
+- [[Graph Engineering with Kimi K3 - A to Z Guide]] — cuándo la búsqueda vectorial no llega: preguntas de causa y cadena, resueltas recorriendo caminos en un grafo de hechos en vez de buscando texto parecido
 
 # RAG vs Finetuning
 

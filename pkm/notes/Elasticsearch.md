@@ -7,6 +7,8 @@ tags:
   - retrieval
 part_of:
   - "[[Databases]]"
+verified: 2026-11-28
+
 ---
 
 - [Create a dashboard to visualize application logs in Kibana](https://dev.to/moesmp/create-a-dashboard-to-visualize-application-logs-in-kibana-2h5h)

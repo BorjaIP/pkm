@@ -9,6 +9,10 @@ tags:
   - co-anthropic
 part_of:
   - "[[AI Agents]]"
+verified: 2026-11-28
+relations:
+  - "used-by: [[AI Agents]]"
+
 ---
 **Model Context Protocol (MCP)** is an open standard developed by Anthropic to facilitate seamless interaction between AI models and external tools or data sources. It standardizes the way applications provide context to large language models (LLMs), enabling structured, secure, and efficient communication.
 
@@ -197,3 +201,8 @@ Output requirements:
     - Location
     - Key amenities
     - Direct Airbnb listing URL
+
+## See also
+
+- [[Model Context Protocol]] — the protocol's full name and its specification, kept as its own note
+- [[AI Agents]] — the harnesses that host MCP servers

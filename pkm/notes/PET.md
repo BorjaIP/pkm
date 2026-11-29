@@ -5,6 +5,8 @@ aliases:
 tags:
   - privacy
   - security
+verified: 2026-11-28
+
 ---
 Privacy-enhancing technologies are technologies that embody fundamental data protection principles by minimizing personal data use, maximizing data security, and empowering individuals. PETs allow online users to protect the privacy of their personally identifiable information, which is often provided to and handled by services or applications
 

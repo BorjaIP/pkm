@@ -8,6 +8,8 @@ tags:
   - mlops
 part_of:
   - "[[MLOps]]"
+verified: 2026-11-28
+
 ---
 Data Version Control ([DVC](https://github.com/iterative/dvc)) is a **version** **control** [[Machine Learning]] models, **data** sets and intermediate files.
 

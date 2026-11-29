@@ -8,6 +8,10 @@ tags:
   - ai
 part_of:
   - "[[Generative AI]]"
+verified: 2026-11-28
+relations:
+  - "part-of: [[Artificial Intelligence]]"
+
 ---
 A **large language model** is a type of [[Artificial Intelligence]] algorithm that applies neural network techniques with lots of parameters to process and **understand human languages** or text using self-supervised learning techniques. Tasks like **text generation, machine translation, summary writing, image generation from texts, machine coding**, chat-bots, or Conversational AI are applications of the Large Language Model. Examples of such LLM models are Chat GPT by open AI, BERT (Bidirectional Encoder Representations from Transformers) by Google, etc.
 
@@ -93,6 +97,7 @@ A **large language model** is a type of [[Artificial Intelligence]] algorithm th
 | [Soup](https://github.com/MakazhanAlpamys/Soup)                                       | Fine-tunes and post-trains LLMs from one YAML; layer streaming runs an 8B model on a 4 GB GPU                                                |
 | [DigUp](https://github.com/ARahim3/DigUp)                                             | On-device semantic search over local files, using EmbeddingGemma 2 multimodal embeddings                                                     |
 | [OmniRoute](https://github.com/diegosouzapw/OmniRoute)                                | AI gateway aggregating many providers and models, with quota-aware fallback and token compression                                            |
+| [ODS](https://github.com/Osmantic/ODS) | Turns a PC, Mac or Linux box into a private AI server (V3 pre-release) |
 
 
 
@@ -100,6 +105,7 @@ A **large language model** is a type of [[Artificial Intelligence]] algorithm th
 
 # Articles/Talks
 
+- [[Next-Concept Modeling - Fast, Parallel Coarse-to-Fine Text Generation]] — coarse-to-fine discrete levels instead of tokens; parallel per-level generation beats diffusion LMs on quality per unit of compute.
 - [[GenRec - Towards LLM-Native Recommendation at Netflix]]
 - [[The Practical Guides for Large Language Models]]
 - [[A Watermark for Large Language Models]]
@@ -179,3 +185,8 @@ Full Fine Tunning
 - **Presence_penalty**: This parameter is used to encourage the model to include a diverse range of tokens in the generated text. It is a value that is subtracted from the log-probability of a token each time it is generated. A higher presence_penalty value will result in the model being more likely to generate tokens that have not yet been included in the generated text.
 
 Both of these parameters can be adjusted to influence the overall quality and diversity of the generated text.
+
+## Articles
+
+- [[API-Bank - A Comprehensive Benchmark for Tool-Augmented LLMs]] — API-Bank is the first comprehensive benchmark for tool-augmented LLMs, covering 73 runnable APIs across three skill...
+- [[LLM×MapReduce - Simplified Long-Sequence Processing using Large Language Models]] — LLM×MapReduce is a training-free divide-and-conquer framework that processes arbitrarily long documents by splitting...

@@ -7,6 +7,10 @@ tags:
   - event-driven
 part_of:
   - "[[Apache]]"
+verified: 2026-11-28
+relations:
+  - "part-of: [[Big Data]]"
+
 ---
 [[Apache]] Kafka is an open-source distributed event streaming platform used for building real-time data pipelines and streaming applications. Originally developed by LinkedIn and later donated to the Apache Software Foundation, Kafka is designed to handle high-throughput, low-latency data streams across distributed systems. It acts as a message broker, facilitating the continuous exchange of data between producers (sources of data) and consumers (applications that process data).
 

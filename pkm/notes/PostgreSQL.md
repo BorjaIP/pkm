@@ -7,6 +7,10 @@ tags:
   - sql
 part_of:
   - "[[RDBMS]]"
+verified: 2026-11-28
+relations:
+  - "implements: [[RDBMS]]"
+
 ---
 PostgreSQL is a powerful, open source object-relational database system that uses and extends the SQL language combined with many features that safely store and scale the most complicated data workloads.
 
