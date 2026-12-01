@@ -6,7 +6,6 @@ tags:
 verified: 2026-11-28
 
 ---
-p
 #  \o/ Context
 
 I'm **Borja**, an AI Platform Engineer working across data, platform, and AI tooling. This is my **Second Brain** — a personal knowledge management system I use to think, learn, and operate.
