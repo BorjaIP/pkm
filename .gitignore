@@ -9,6 +9,10 @@ pkm/private/*
 pkm/.obsidian/plugins/auto-tag/
 pkm/.obsidian/plugins/ai-web/
 
+# Tool caches and plugin builds: never publish these
+pkm/.cloudflare/
+pkm/.obsidian/plugins/medha/
+
 # Claudian integration
 pkm/.claude/
 pkm/.obsidian/plugins/claudian/data.json
@@ -27,6 +31,7 @@ pkm/.obsidian/graph.json
 
 # Custom paths
 pkm/meridian/
+pkm/medha/
 pkm/ops/
 pkm/meetings/
 
