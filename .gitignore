@@ -12,6 +12,7 @@ pkm/.obsidian/plugins/ai-web/
 # Tool caches and plugin builds: never publish these
 pkm/.cloudflare/
 pkm/.obsidian/plugins/medha/
+pkm/.obsidian/plugins/.*-backup-*/
 
 # Claudian integration
 pkm/.claude/
