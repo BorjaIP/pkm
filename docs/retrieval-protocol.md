@@ -35,6 +35,63 @@ Read the note that owns the concept before answering; cite its path.
 Exit codes: **0** covered, **2** partial, **3** no coverage, **1** bad arguments. A non-zero
 exit is not an error — it is the verdict.
 
+## The retrieval protocol, step by step
+
+The protocol is four decisions in a fixed order. Each one is allowed to say "stop".
+
+```
+question
+  │
+  ├─ 1. terms        lowercased, stop-words removed, accents folded
+  │
+  ├─ 2. registry     wiki/ontology.md → alias → owner note        (pkm/wiki/ontology.md)
+  │
+  ├─ 3. index        BM25 over every page + title/alias boost      (wiki/.index)
+  │                  └─ reciprocal rank fusion of 2 and 3 → 5 candidates
+  │
+  ├─ 4. rerank       Jev scores each candidate for relevance + injection   [optional]
+  │                  └─ drop < 0.5, pin BM25#1 and Jev#1, keep lexical order
+  │
+  └─ block           coverage verdict + scored paths + obligations → the caller
+```
+
+1. **Terms.** The question is normalised the same way the vault is: lowercase, accents
+   folded, Spanish stop-words dropped. Nothing clever happens here, and that is on purpose:
+   every later step depends on these words being the ones a human would use.
+2. **Registry.** `wiki/ontology.md` maps the words a person actually says ("reservas",
+   "calefacción") to the note that owns the concept. Rows are hand-certified and carry the
+   date a human confirmed them; `ontology.py` refuses an owner that does not exist.
+3. **Index.** BM25 over the whole corpus, plus a title and alias boost, fused with the
+   registry hits through reciprocal rank fusion and capped at five candidates. This is the
+   only step whose cost grows with the vault (see *Scale* below).
+4. **Rerank.** Optional and off by default. Jev scores each candidate, drops what falls
+   under the threshold and screens the passages for injected instructions. It never
+   reorders — the measurement in *Ranking* explains why.
+5. **Block.** `answerable.py` renders the verdict and the paths. The caller does not format
+   anything: it injects the text as-is, so two harnesses cannot disagree about the contract.
+
+The protocol is deliberately **not** a vector search. Recovery from a miss is a one-line
+alias in the registry or a wider corpus, both of which a human can review; a bad embedding
+only produces a plausible neighbour.
+
+## Scale: what the four steps cost
+
+Measured 2026-12-02 on synthetic vaults with the real size distribution (median 2.1k
+characters, mean 3.8k), same machine, `answerable.py --json --no-cache`:
+
+| Corpus | Cold, no index | Index build | Warm | Index query only | Index size |
+|---|---|---|---|---|---|
+| 908 notes (real) | — | — | 0.76 s | — | 21 MB |
+| 10,000 notes | 8.1 s | 10.5 s | 1.13 s | 0.11 s | 41 MB |
+| 100,000 notes | 84 s | 115 s | 12.4 s | 0.90 s | 408 MB |
+
+Two readings matter. Candidate generation is linear without an index and unusable past a few
+thousand notes. With the index it is sub-second at a hundred thousand, but the *warm* number
+at 100k is not the ranking: ranking is 0.90 s and the remaining ~11.5 s is
+`index_is_fresh()` hashing every source file. A stale index must never decide an answer, so
+that check stays until a cheaper proof of freshness exists. The reranker costs the same
+~220 ms at any corpus size, because it only ever sees five passages.
+
 ## What each line means, and what the agent must do
 
 | Line | Meaning | Required behaviour |
@@ -103,11 +160,12 @@ every passage locally for prompt injection.
 
 ## Wiring it into an agent
 
-**Hermes** does it mechanically. Plugin `vault-first-guard`
-(`~/.hermes/plugins/vault-first-guard/`, hook `pre_llm_call`) runs the command before every
-turn, caches the answer per question and injects the block as context. It fails open: a
-missing script, a timeout (6 s, 9 s with rerank) or an exception leaves the turn untouched.
-It skips the call for slash commands and for messages under four words when reranking.
+**Hermes** does it mechanically. The plugin lives in this repository at
+`integrations/hermes/vault-first-guard/` (hook `pre_llm_call`, installed with a symlink from
+`~/.hermes/plugins/`; see its README). It runs the command before every turn, caches the
+answer per question and injects the block as context. It fails open: a missing script, a
+timeout (6 s, 9 s with rerank) or an exception leaves the turn untouched. It skips the call
+for slash commands and for messages under four words when reranking.
 
 **Anything else** (Claude Code, Codex, OpenCode, a shell loop) has no hook, so the rule
 lives in the instruction file the agent already reads:
@@ -151,6 +209,7 @@ hook from the shared material:
 | `docs/` | Shared, vendor-neutral documents | Any harness |
 | `.claude/skills/<name>/SKILL.md` | Claude Code's skill loader path; a thin wrapper over this contract | Claude Code (other harnesses read the same file if pointed at it) |
 | `.claude/scripts/` | The executable half: `answerable.py`, `lint.py`, `catalog.py` | Any shell, any agent |
+| `integrations/<harness>/` | Adapters for one vendor: the Hermes hook lives here | That harness, and anyone reading how it is wired |
 | `~/.hermes/skills/` | Hermes' own skill loader (mirrors the repo skill by symlink) | Hermes |
 | `pkm/private/agents/` | Notes *about* agents and delegation, not code | Agents doing knowledge work |
 
@@ -166,3 +225,7 @@ behaviour.** Moving a document into a vendor folder makes it invisible to the ne
   `docs/retrieval-protocol.md`: `.claude/` is a vendor loader, not a home for contracts.
   Added the wrapper skill `.claude/skills/second-brain-retrieval/SKILL.md` and symlinked it
   into `~/.hermes/skills/note-taking/` so both harnesses load the same file.
+- **2026-12-02 (third pass)** — the Hermes adapter moved into the repository at
+  `integrations/hermes/vault-first-guard/`, with its own README and portable paths, so other
+  agents can read and reuse the wiring; `docs/` gained the step-by-step protocol and the
+  scale table.
