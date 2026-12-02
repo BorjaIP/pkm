@@ -19,6 +19,15 @@ from pkmlib import (VAULT, CREATED_RE, FM_RE, Page, iter_pages, all_note_names, 
                     utf8_stdout, get_scalar)
 
 TYPES = {"article", "tutorial", "reference", "repo", "qa"}
+
+# Directories whose frontmatter belongs to whatever writes them, not to the vault
+# convention: agent transcripts, machine task queues and backups of other repos. The
+# corrupted-write guard still runs there; only the note-format rules are skipped.
+MACHINE_PREFIXES = (
+    "private/agents/cola/",
+    "private/agents/medha-board-backup/",
+    "private/claude-code/sessions/",
+)
 TAG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
@@ -41,6 +50,8 @@ def lint_private(add):
         raw = read_text(p.path).split("\n")
         if len(raw) > 15 and sum(1 for l in raw if len(l.strip()) <= 1) > 0.8 * len(raw):
             add("Corrupted format", "%s: almost every line has one character (bad write); rewrite the file" % p.rel)
+            continue
+        if any(p.rel.startswith(prefix) for prefix in MACHINE_PREFIXES):
             continue
         if not p.has_fm:
             add("Frontmatter", "%s: missing frontmatter" % p.rel)

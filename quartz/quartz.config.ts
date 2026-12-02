@@ -13,15 +13,18 @@ const config: QuartzConfig = {
         enablePopovers: true,
         analytics: null,
         locale: "en-US",
-        baseUrl: "borjaip.github.io/pkm",
-        ignorePatterns: ["private", "wiki", "**/templates", ".obsidian"],
+        baseUrl: "borjaip.com/pkm",
+        ignorePatterns: ["private", "wiki", "medha", "meridian", "**/templates", ".obsidian"],
         defaultDateType: "created",
         theme: {
             fontOrigin: "googleFonts",
             cdnCaching: true,
             typography: {
+                // Inconsolata keeps the wordmark and the code blocks; the body
+                // is set in Inter because a mono face at 18px over a 1,300-word
+                // note is tiring to read. Same split as borjaip.com.
                 header: "Inconsolata",
-                body: "Inconsolata",
+                body: "Inter",
                 code: "Inconsolata",
             },
             // Palette matched to borjaip.github.io (pink accent on near-black).
