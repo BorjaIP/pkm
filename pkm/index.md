@@ -93,4 +93,4 @@ Meeting notes don't live in isolation. The `meet` skill structures them to **lin
 |---|---|
 | CS knowledge base | [[Computer Science]] |
 | Markets and trading | [[Trading]] |
-| Web platform notes | [[Web]] |
+| Web platform notes | [[notes/Web|Web]] |

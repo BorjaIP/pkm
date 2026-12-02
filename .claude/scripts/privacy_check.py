@@ -80,11 +80,16 @@ def main() -> int:
     for rel, _ in private:
         private_names.add(rel.stem.lower())
         private_names.add(str(rel.with_suffix("")).lower())
+    public_paths = {str(r.with_suffix("")).lower() for r, _ in public}
     link_rx = re.compile(r"\[\[([^\]|#]+)")
     for rel, f in public:
         text = f.read_text(encoding="utf-8", errors="ignore")
         for target in link_rx.findall(text):
             t = target.strip().lower().removesuffix(".md")
+            # A link that names the public path resolves there even when a private file
+            # shares the stem: templates/Web.md and notes/Web.md are different notes.
+            if t in public_paths:
+                continue
             hits_private = t in private_names or t.split("/")[-1] in private_names
             if hits_private:
                 findings.append(f"{rel}: enlace a ruta privada -> [[{target}]]")
