@@ -93,7 +93,9 @@ def unlink_broken(pages, broken_by_page):
 
 def main():
     utf8_stdout()
-    pages = iter_pages()
+    # Briefs are generated from the notes they summarise: linting them would report the
+    # summary as an orphan and a duplicate, every time the notes change.
+    pages = [p for p in iter_pages() if not p.rel.startswith("wiki/briefs/")]
     names = all_note_names()
     findings = collections.OrderedDict()
 
@@ -150,6 +152,39 @@ def main():
                 add("Tags", "%s: tag '%s' is not lowercase kebab-case" % (p.rel, t))
         if len(p.tags) > 6:
             add("Tags", "%s: %d tags (consider fewer)" % (p.rel, len(p.tags)))
+
+    # concept owners: the notes the vault answers from must carry a fresh `verified` date.
+    # Trust expires: a note certified two years ago is a claim nobody re-read.
+    registry = VAULT / "wiki" / "ontology.md"
+    if registry.exists():
+        owners = set()
+        for line in read_text(registry).splitlines():
+            if not line.startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) < 6 or not cells[0] or set(cells[0]) <= set("-: "):
+                continue
+            if cells[0].lower() == "concept":
+                continue
+            owners.add(cells[2].strip("`").split("/")[-1].lower())
+        by_name = {p.name.lower(): p for p in pages}
+        today = datetime.date.today()
+        for name in sorted(owners):
+            p = by_name.get(name)
+            if p is None or is_meta(p):
+                continue
+            m = re.search(r"^verified\s*:\s*(\S+)", p.fm, re.M)
+            if not m:
+                add("Concept certification", "%s: concept owner with no 'verified' date" % p.rel)
+                continue
+            try:
+                d = datetime.date.fromisoformat(m.group(1).strip())
+            except ValueError:
+                add("Concept certification", "%s: verified %r is not YYYY-MM-DD" % (p.rel, m.group(1)))
+                continue
+            age = (today - d).days
+            if age > 180:
+                add("Concept certification", "%s: verified %d days ago" % (p.rel, age))
 
     # web notes: structure
     for p in pages:

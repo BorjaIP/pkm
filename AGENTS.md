@@ -18,6 +18,10 @@ This repository has **two instruction files** with different purposes:
 
 For any technical question the vault may cover (Kubernetes, MLOps, RAG, AWS, architecture, tools, papers...), **check the active PKM information profile's vault before web search or general knowledge**: read `pkm/wiki/catalog.md` (one line and tags per page), then the matching topic digest in `pkm/wiki/queries/state-of-*.md` and the cited notes. Personal and work are separate information profiles: they share this repository's structure, rules and curation philosophy, but their `pkm/wiki/` and `pkm/private/` content is independent. Never copy or restore private content from another profile. If this profile's wiki is absent, initialize an empty local workspace. The personal profile may use its configured Syncthing peers; the work profile on this machine does not. Follow the source URL on a note when you need evidence. Go outside the vault only when it has nothing relevant or the user asks for fresh information. Details are in `.claude/WIKI.md`.
 
+**The mechanical contract is `docs/retrieval-protocol.md`**, and it is the same for every agent, Hermes included:
+
+Layout rule: `AGENTS.md` is the entry point, `docs/` holds contracts that every vendor reads, `.claude/` only holds what a loader requires (`scripts/`, `skills/`). The wrapper skill is `.claude/skills/second-brain-retrieval/SKILL.md`, symlinked into `~/.hermes/skills/note-taking/` for Hermes.
+
 Vault maintenance scripts (Python 3, standard library only) live in `.claude/scripts/` (next to `.claude/skills/`): `lint.py` (health check), `catalog.py` (regenerates `wiki/catalog.md` and `wiki/tag-index.md`) and `suggest_links.py` (proposes new wikilinks). Run them from the repository root. When creating a note, use the Write tool or pass a list of lines to any script (calling a newline join on a string instead of a list puts one character per line), then reread the file; `lint.py` reports this as "Corrupted format". They are meant to be triggered by the user through the `pkm-lint` and `pkm-link-enricher` skills; do not schedule them.
 
 ---
