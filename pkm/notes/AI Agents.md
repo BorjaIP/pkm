@@ -21,6 +21,10 @@ AI agent features three key characteristics:
 - **Memory:** an AI agent combines the ability to use short-term memory to process chat-based prompts and follow-up prompts with longer-term data retention and recall (often [[RAG]]).
 - **Tool use:** an agent can query APIs to request additional information or execute an action based on an end user’s request.
 
+## Protocols
+
+- [[Agent Retrieval Protocol]] — a coverage contract any agent can run: verdict first, the notes that justify it second, and the reranker as a filter (measured) rather than a ranking key.
+
 ## Tools & Frameworks
 
 | Tool                                                                                     | Description                                                                                                                                                               |
