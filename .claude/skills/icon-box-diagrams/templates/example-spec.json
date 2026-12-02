@@ -1,0 +1,435 @@
+[
+  {
+    "name": "mlflow-architecture",
+    "id_prefix": "ma-",
+    "title": "Who uses MLflow and who calls model serving",
+    "description": "Airflow DAGs, marketing automation, dynamic pricing, forecasting and people use the MLflow tracking server on EKS, which keeps runs, models and aliases in Aurora PostgreSQL and model files in S3. Model serving loads model files from S3 and is called by the dynamic-pricing API.",
+    "layout": {
+      "column_width": 380,
+      "label_size": 30,
+      "sublabel_size": 26,
+      "edge_label_size": 26,
+      "column_title_size": 28,
+      "badge_size": 24,
+      "legend_size": 25,
+      "icon_size": 56,
+      "subicon_size": 28,
+      "node_gap": 40,
+      "title_gap": 70
+    },
+    "icon_colours": {
+      "mlflow": "#0194E2",
+      "apacheairflow": "#017CEE",
+      "postgresql": "#4169E1",
+      "kubernetes": "#326CE5",
+      "keycloak": "#4D4D4D",
+      "argo": "#EF7B4D",
+      "jenkins": "#D24939",
+      "docker": "#2496ED",
+      "python": "#3776AB",
+      "scikitlearn": "#F7931E",
+      "snowflake": "#29B5E8",
+      "datadog": "#632CA6",
+      "grafana": "#F46800",
+      "github": "#181717"
+    },
+    "columns": [
+      {
+        "id": "users",
+        "title": "Who uses MLflow",
+        "width": 380,
+        "gap_after": 360,
+        "label_fraction": 0.7,
+        "elbow_step": 13
+      },
+      {
+        "id": "server",
+        "title": "MLflow",
+        "width": 390,
+        "gap_after": 300,
+        "label_fraction": 0.62
+      },
+      {
+        "id": "serving",
+        "title": "Model serving",
+        "width": 380,
+        "node_gap": 120
+      }
+    ],
+    "nodes": [
+      {
+        "id": "airflow",
+        "column": "users",
+        "order": 0,
+        "label": "Airflow DAGs",
+        "icon": "apacheairflow",
+        "fill": "#e7f5ff",
+        "colour": "#1c7ed6",
+        "sublabels": [
+          "Train: log, register",
+          "Predict: run model",
+          "Payment precompute"
+        ]
+      },
+      {
+        "id": "markauto",
+        "column": "users",
+        "order": 1,
+        "label": "Marketing automation (markauto)",
+        "icon": "python",
+        "fill": "#fff4e6",
+        "colour": "#e8590c",
+        "sublabels": [
+          "Simulator, budget",
+          "Halo publisher"
+        ]
+      },
+      {
+        "id": "pricing",
+        "column": "users",
+        "order": 2,
+        "label": "Dynamic pricing",
+        "icon": "aws-batch",
+        "fill": "#e3fafc",
+        "colour": "#0c8599",
+        "sublabels": [
+          "Metaflow training"
+        ]
+      },
+      {
+        "id": "forecast",
+        "column": "users",
+        "order": 3,
+        "label": "Forecasting",
+        "icon": "python",
+        "fill": "#ebfbee",
+        "colour": "#2b8a3e",
+        "sublabels": [
+          "revenue_forecasting"
+        ]
+      },
+      {
+        "id": "people",
+        "column": "users",
+        "order": 4,
+        "label": "People: UI / laptops",
+        "fill": "#f1f3f5",
+        "colour": "#868e96",
+        "sublabels": [
+          "19 VPN users"
+        ]
+      },
+      {
+        "id": "mlflow",
+        "column": "server",
+        "order": 0,
+        "label": "Tracking server",
+        "icon": "mlflow-official",
+        "icon_layout": "top",
+        "icon_size": 60,
+        "fill": "#f0f9ff",
+        "colour": "#0194E2",
+        "min_h": 250,
+        "sublabels": [
+          {
+            "text": "EKS prod: 2 pods",
+            "icon": "kubernetes"
+          },
+          {
+            "text": "staging: 1 pod"
+          }
+        ],
+        "badges": [
+          {
+            "text": "3.18 Host check",
+            "fill": "#fff3bf",
+            "colour": "#e67700"
+          },
+          {
+            "text": "OIDC login",
+            "icon": "keycloak",
+            "fill": "#f3f0ff",
+            "colour": "#7048e8"
+          }
+        ]
+      },
+      {
+        "id": "aurora",
+        "column": "server",
+        "order": 1,
+        "label": "Aurora PostgreSQL",
+        "icon": "aws-aurora",
+        "width": 390,
+        "sublabels": [
+          "runs, models, aliases"
+        ]
+      },
+      {
+        "id": "s3",
+        "column": "server",
+        "order": 2,
+        "label": "S3",
+        "icon": "aws-s3",
+        "width": 390,
+        "sublabels": [
+          "model files"
+        ]
+      },
+      {
+        "id": "serving",
+        "column": "serving",
+        "order": 0,
+        "label": "Model serving",
+        "icon": "kubernetes",
+        "fill": "#ebfbee",
+        "colour": "#2b8a3e",
+        "sublabels": [
+          "data-model-serving",
+          "3 models, 2-4 pods"
+        ]
+      },
+      {
+        "id": "apps",
+        "column": "serving",
+        "order": 1,
+        "label": "Apps calling the models",
+        "fill": "#f8f9fa",
+        "colour": "#495057",
+        "sublabels": [
+          {
+            "text": "dynamic-pricing API: prod",
+            "colour": "#2b8a3e"
+          },
+          {
+            "text": "fever2: staging, unused",
+            "colour": "#868e96"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "airflow",
+        "to": "mlflow",
+        "label": "log + register",
+        "colour": "#495057"
+      },
+      {
+        "from": "airflow",
+        "to": "mlflow",
+        "label": "load, infer here",
+        "colour": "#e8590c",
+        "width": 3.5
+      },
+      {
+        "from": "markauto",
+        "to": "mlflow",
+        "label": "load, infer here",
+        "colour": "#e8590c",
+        "width": 3.5
+      },
+      {
+        "from": "pricing",
+        "to": "mlflow",
+        "label": "log + register",
+        "colour": "#495057"
+      },
+      {
+        "from": "forecast",
+        "to": "mlflow",
+        "label": "log + register",
+        "colour": "#495057"
+      },
+      {
+        "from": "people",
+        "to": "mlflow",
+        "label": "reads artifacts, UI",
+        "colour": "#495057",
+        "style": "dashed"
+      },
+      {
+        "from": "mlflow",
+        "to": "aurora",
+        "colour": "#495057"
+      },
+      {
+        "from": "mlflow",
+        "to": "s3",
+        "colour": "#495057",
+        "style": "dashed",
+        "side": "left",
+        "from_at": 0.93,
+        "to_at": 0.5
+      },
+      {
+        "from": "s3",
+        "to": "serving",
+        "label": "loads model files",
+        "colour": "#2b8a3e",
+        "style": "dashed",
+        "width": 3
+      },
+      {
+        "from": "apps",
+        "to": "serving",
+        "label": "POST /invocations",
+        "colour": "#2b8a3e",
+        "width": 3.5
+      }
+    ],
+    "legend": [
+      {
+        "text": "log, register, browse",
+        "colour": "#495057"
+      },
+      {
+        "text": "load model, inference inside the app",
+        "colour": "#e8590c",
+        "width": 3.5
+      },
+      {
+        "text": "inference through serving",
+        "colour": "#2b8a3e",
+        "width": 3.5
+      }
+    ]
+  },
+  {
+    "name": "mlflow-where-it-runs",
+    "id_prefix": "mw-",
+    "title": "Where MLflow runs",
+    "description": "Jenkins builds the Feverup/mlflow image and pushes it to ECR; a bot bumps the tag in data-charts; Argo CD deploys it to EKS. Keycloak login is planned.",
+    "layout": {
+      "column_width": 320,
+      "label_size": 30,
+      "sublabel_size": 26,
+      "edge_label_size": 26,
+      "icon_size": 52,
+      "valign": "top",
+      "title_gap": 0
+    },
+    "icon_colours": {
+      "jenkins": "#D24939",
+      "github": "#181717",
+      "docker": "#2496ED",
+      "argo": "#EF7B4D",
+      "kubernetes": "#326CE5",
+      "keycloak": "#4D4D4D"
+    },
+    "columns": [
+      {
+        "id": "src",
+        "gap_after": 170
+      },
+      {
+        "id": "ecr",
+        "gap_after": 170
+      },
+      {
+        "id": "charts",
+        "gap_after": 170
+      },
+      {
+        "id": "eks",
+        "node_gap": 90
+      }
+    ],
+    "nodes": [
+      {
+        "id": "repo",
+        "column": "src",
+        "label": "Feverup/mlflow",
+        "icons": [
+          "github",
+          "jenkins"
+        ],
+        "icon_layout": "top",
+        "min_h": 200,
+        "sublabels": [
+          "Jenkins build"
+        ]
+      },
+      {
+        "id": "ecr",
+        "column": "ecr",
+        "label": "ECR image",
+        "icon": "docker",
+        "icon_layout": "top",
+        "min_h": 200,
+        "sublabels": [
+          "data/mlflow"
+        ]
+      },
+      {
+        "id": "charts",
+        "column": "charts",
+        "label": "data-charts",
+        "icon": "argo",
+        "icon_layout": "top",
+        "min_h": 200,
+        "sublabels": [
+          "Argo CD"
+        ]
+      },
+      {
+        "id": "eks",
+        "column": "eks",
+        "order": 0,
+        "label": "EKS",
+        "icons": [
+          "aws-eks",
+          "kubernetes"
+        ],
+        "icon_layout": "top",
+        "min_h": 200,
+        "sublabels": [
+          "data-prod, staging"
+        ]
+      },
+      {
+        "id": "keycloak",
+        "column": "eks",
+        "order": 1,
+        "label": "Keycloak",
+        "icon": "keycloak",
+        "icon_layout": "top",
+        "dashed": true,
+        "fill": "#faf8ff",
+        "colour": "#7048e8",
+        "sublabels": [
+          {
+            "text": "future",
+            "colour": "#5f3dc4"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "repo",
+        "to": "ecr",
+        "label": "push",
+        "colour": "#495057"
+      },
+      {
+        "from": "ecr",
+        "to": "charts",
+        "label": "bot bumps tag",
+        "colour": "#495057"
+      },
+      {
+        "from": "charts",
+        "to": "eks",
+        "label": "sync",
+        "colour": "#495057"
+      },
+      {
+        "from": "keycloak",
+        "to": "eks",
+        "label": "login",
+        "colour": "#7048e8",
+        "style": "dashed"
+      }
+    ]
+  }
+]
