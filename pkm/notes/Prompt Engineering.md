@@ -309,3 +309,4 @@ Remember:
 ## Articles
 
 - [[Ask, and it shall be given - On the Turing completeness of prompting]] — A single finite-size Transformer is provably Turing-complete under prompting: for every computable function there...
+- [[Claude Token Usage - How to Get 3x More From Every Limit (15 Fixes From Anthropic Engineers)]] — Fifteen habits from Anthropic engineers on one equation (price × tokens per turn × turns): route the model by task, keep the cache prefix byte-identical, turn the request into checks instead of steps, and label every claim measured, inferred or guessed

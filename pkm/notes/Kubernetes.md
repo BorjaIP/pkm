@@ -473,7 +473,6 @@ kubectl logs -n ingress-nginx -l app.kubernetes.io/name=ingress-nginx
 	kgpo | fzf | awk '{print $1}' | xargs -n 1 kubectl describe,logs
 ```
 
-```bash
 # Cloud
 ## AWS
 

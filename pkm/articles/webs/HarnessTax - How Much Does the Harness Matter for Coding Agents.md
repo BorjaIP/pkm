@@ -50,6 +50,7 @@ Choosing a coding agent means choosing a model and a **harness**, the system tha
 - Only two open-source benchmarks that models may have seen in training; the authors say results may differ elsewhere.
 - Small sample (30 tasks, 3 repetitions per point); cost depends on caching and pricing at the time.
 - The page is a project blog, not a peer-reviewed paper; traces are promised but not checked here.
+- **Counter-evidence, kept not resolved**: Google's own eval table for Gemini 4 Neon reports SWE-sweep at 39.0 % in the provider harness against 12.8 % in mini-SWE, and Opus 5.5 at 10.1 % vs 3.6 % — a 3× harness effect where this study finds about ±2 %. Both can hold: the gap is large when one harness is a minimal loop on an agentic benchmark, and small between three mature harnesses on SWE-bench Lite. See [[Google Antigravity + Gemini 4 Neon - How To Master Agent Teams in Claude Code KILLER (Full Course)]].
 
 ---
 [[AI Agents]] [[Claude]] [[LLM]] [[SWE-CI Evaluating Agent Capabilities in Maintaining Codebases via Continuous Integration]] [[The End of Software Engineering - How AI Agents Are Fundamentally Restructuring the Software Paradigm]]

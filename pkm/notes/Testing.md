@@ -22,3 +22,7 @@ tags:
 ## Articles
 
 - [[Automated Unit Test Improvement using Large Language Models at Meta]] — TestGen-LLM improves existing human-written unit tests by proposing LLM-generated enhancements that pass a...
+
+## Videos
+
+- [[all-code-is-slop-except-mine]] — Lauren Tan (Grok Bot, SpaceX AI) on making every agent mistake turn into a deterministic check: lint rules, banned APIs, TLA+ and Lean, and 11,000 pull requests a month at a 0.5 % revert rate. Chapters keyed to the video clock.

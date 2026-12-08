@@ -92,4 +92,5 @@ Meeting notes don't live in isolation. The `meet` skill structures them to **lin
 | Area | Link |
 |---|---|
 | CS knowledge base | [[Computer Science]] |
-| Ops & triage index | [[ops/_index]] |
+| Markets and trading | [[Trading]] |
+| Web platform notes | [[notes/Web|Web]] |

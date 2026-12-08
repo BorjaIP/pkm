@@ -80,8 +80,10 @@ Two things worth knowing before running it: its frontmatter description is 876 c
 
 ## Articles
 
+- [[How Google engineers build production AI agent loops]] — Las skills como tercera pieza de la capa de contexto: empaquetadas en disco y cargadas **solo cuando el bucle las necesita**, en vez de instrucciones de cada herramienta en cada turno
 - [[How Uber Evals 1 Million Agent Skill Invocations a Month]] — Uber's marketplace at 5,000+ skills and 1M invocations/month: tiers, `aifx`, linter, evals, cost per invocation and agent-filed papercuts.
 - [[Ralph Wiggum - the Claude Code loop that keeps going]] — the Stop-hook pattern that turns one prompt into a bounded loop: completion promise plus iteration cap.
+- [[How to Get Dangerously Good With AI Agents]] — El mismo modelo para todos; la ventaja está en la configuración alrededor: briefs de seis líneas (con «pregúntame hasta cinco dudas»), una carpeta de memoria de texto que cada agente lee antes de empezar, skills escritas desde una sesión ya corregida, evals de veinte casos con juez de otro modelo, y `taste.md` como el único activo que casi nadie escribe
 
 ---
-Related: [[AI Agents]], [[Claude]], [[OpenClaw]], [[Data Engineering]], [[Software Design Methodology]], [[Obsidian]]
+Related: [[AI Agents]], [[Claude]], [[OpenClaw]], [[Data Engineering]], [[Software Design Methodology]], [[Obsidian]], [[Design Skills]]
