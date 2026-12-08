@@ -19,6 +19,7 @@ SECTIONS = [
     ("Articles — Papers", lambda p: p.area == "articles/papers", "paper summaries", "paper summary"),
     ("Articles — Webs", lambda p: p.area == "articles/webs", "web articles", "web article"),
     ("Articles — Code", lambda p: p.area == "articles/code", "code articles", "code article"),
+    ("Articles — Videos", lambda p: p.area == "articles/videos", "video notes", "video note"),
     ("Wiki — Remembered (Agent territory)", lambda p: p.rel.startswith("wiki/remembered/"), "remembered entries", "remembered entry"),
     ("Wiki — Queries (Agent territory)", lambda p: p.rel.startswith("wiki/queries/"), "archived queries", "archived query"),
     ("Wiki — Lint Reports (Agent territory)", lambda p: p.rel.startswith("wiki/lint-reports/"), "lint reports", "lint report"),
@@ -38,7 +39,7 @@ python .claude/scripts/catalog.py --check  # report drift only
 - Summaries come from each page's `# TL;DR` (or its first prose paragraph), truncated to ~140 characters.
 - To improve a summary, edit the page itself, not this file.
 - Logs (`log.md` and `wiki/logs/`) and `wiki/catalog.md` itself are **not catalogued**.
-- `private/notes/` (notes imported from Apple Notes) is catalogued in its own section; the rest of `private/` is not. A summary that looks like a credential is withheld. The tag index still counts only `notes/`, `articles/papers/` and `articles/webs/`.
+- `private/notes/` (notes imported from Apple Notes) is catalogued in its own section; the rest of `private/` is not. A summary that looks like a credential is withheld. The tag index counts `notes/`, `articles/papers/`, `articles/webs/` and `articles/videos/`.
 """
 
 MEANING = {
@@ -183,7 +184,8 @@ def build_catalog(pages):
 def build_tag_index(pages):
     rows = collections.defaultdict(collections.Counter)
     for p in pages:
-        area = {"notes": "notes", "articles/papers": "papers", "articles/webs": "webs"}.get(p.area)
+        area = {"notes": "notes", "articles/papers": "papers", "articles/webs": "webs",
+                "articles/videos": "videos"}.get(p.area)
         if not area:
             continue
         for t in p.tags:
@@ -197,15 +199,17 @@ def build_tag_index(pages):
     order = sorted(rows.items(), key=lambda kv: (-kv[1]["total"], kv[0]))
     out = ["---", "title: Tag Index", "created: " + created, "aliases:", "tags:", "  - meta", "  - wiki", "---", "",
            "# Tag Index", "",
-           "Generated list of every tag used in `notes/`, `articles/papers/` and `articles/webs/`, with how many "
+           "Generated list of every tag used in `notes/`, `articles/papers/`, `articles/webs/` and `articles/videos/`, with how many "
            "notes use it. Tags are written in backticks on purpose so this page does not add tags itself. In "
            "Obsidian search use `tag:#name` (for example `tag:#k8s`).", "",
            "**%d tags**, sorted by number of notes. Rules: lowercase kebab-case, reuse an existing tag before "
            "creating one, prefix companies with `co-` and organizations with `org-`." % len(rows), "",
            "Regenerate with `python .claude/scripts/catalog.py` (it writes this page and the catalog).", "",
-           "| Tag | Notes | notes/ | papers/ | webs/ | Meaning |", "|---|---:|---:|---:|---:|---|"]
+           "| Tag | Notes | notes/ | papers/ | webs/ | videos/ | Meaning |",
+           "|---|---:|---:|---:|---:|---:|---|"]
     for t, c in order:
-        out.append("| `%s` | %d | %d | %d | %d | %s |" % (t, c["total"], c["notes"], c["papers"], c["webs"], MEANING.get(t, "")))
+        out.append("| `%s` | %d | %d | %d | %d | %d | %s |" % (t, c["total"], c["notes"], c["papers"], c["webs"],
+                                                              c["videos"], MEANING.get(t, "")))
     out += ["", "Prefixes: `co-*` = company (`co-openai`, `co-anthropic`, `co-microsoft`, `co-ibm`); "
             "`org-*` = organization or lab (`org-deepmind`).", ""]
     return "\n".join(out), len(rows)
