@@ -1,0 +1,34 @@
+# Router evaluation set: question <TAB> expected note (or "-" when the vault must refuse)
+# Drawn from real logged queries (pkm/wiki/log.md) and real sessions, so the metric reflects
+# what Borja actually asks rather than what is easy to answer.
+# Format: question \t expected path (relative to the vault, no .md) \t note
+¿qué sé de RAG?	notes/RAG	concept
+¿cómo está la calefacción de casa?	private/domotica/plan-unificado-calefaccion	concept
+reservas de corefit esta semana	private/projects/corefit-reserva-gym/project	concept
+¿tengo algo de kubernetes networking?	notes/Kubernetes	concept
+¿qué es MCP?	notes/MCP	concept
+service mesh	notes/Istio	alias
+¿qué es BM25?	articles/webs/Hybrid Search a method to Optimize RAG implementation	alias
+python o go para scripts	notes/Python	concept
+terraform para levantar infra	notes/Terraform	concept
+embeddings y bases vectoriales	notes/VDB	concept
+¿qué es kafka?	notes/Kafka	concept
+yubikey para ssh	notes/YubiKey	concept
+monitorizar plantas con sensores	private/domotica/sensores-plantas	concept
+arquitectura de un data platform	notes/Data Platforms	keyword
+¿cómo despliego en kubernetes?	notes/Kubernetes	keyword
+docker compose	notes/Docker Compose	concept
+obsidian y el grafo	notes/Obsidian	concept
+prompt engineering	notes/Prompt Engineering	concept
+medallion architecture	notes/Data Engineering	alias
+git y ramas	notes/Git	concept
+sanding the bathroom door	-	external
+P180 sandpaper for a door rub	-	external
+Werchter Parklife 2027 ticket sale	-	external
+Greta Van Fleet Brussels hotel	-	external
+Booking.com MCP fares	~notes/MCP	known: MCP is named in the question
+Teka CNL 6415 hood lighting	-	external
+radiator valve from a photo	-	external
+recetas veganas	-	external
+facturación electrónica con IA	-	external
+compact stainless food containers	~-	known: "containers" is a homonym

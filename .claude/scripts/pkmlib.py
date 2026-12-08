@@ -8,6 +8,7 @@ Python 3.8+, standard library only. Layout (scripts live next to the skills):
 
 Run the scripts from the repository root, e.g. `python .claude/scripts/lint.py`.
 """
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -67,12 +68,114 @@ def get_scalar(fm, key):
     return m.group(1).strip() if m else ""
 
 
+YAML_KEY_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_.-]*)[ \t]*:(?:[ \t]+(.*))?$")
+YAML_ITEM_RE = re.compile(r"^[ \t]+-[ \t]+(.*)$")
+YAML_INDICATORS = "-?:&*!%@`"
+FENCE_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})(.*)$")
+
+
+def yaml_fm_errors(fm):
+    """Frontmatter lines a YAML parser rejects.
+
+    Obsidian parses the block above the note as YAML: when it fails, the properties
+    panel disappears and the note looks broken while its text still renders (a title
+    such as ``Cuenta Dia: sesión`` is the usual cause, because ``: `` starts a nested
+    mapping). Standard library only, and limited to the subset the vault uses: scalar
+    keys, empty values, block lists of scalars and block scalars.
+    """
+    errors = []
+    seen = {}
+    lines = fm.split("\n")
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if "\t" in line:
+            errors.append("line %d has a tab (YAML indents with spaces): %r" % (i, line[:50]))
+            continue
+        item = YAML_ITEM_RE.match(line)
+        if item:
+            val = item.group(1).strip()
+            if val[:1] in "\"'" and not (len(val) > 1 and val.endswith(val[0])):
+                errors.append("line %d: list item opens a quote it never closes: %r" % (i, val[:50]))
+            continue
+        key = YAML_KEY_RE.match(line)
+        if not key:
+            errors.append("line %d is not 'key: value': %r" % (i, line[:60]))
+            continue
+        k, val = key.group(1), key.group(2) or ""
+        if k in seen:
+            errors.append("duplicate key '%s' (lines %d and %d)" % (k, seen[k], i))
+        seen[k] = i
+        if val.startswith(("|", ">")):
+            while i < len(lines) and (not lines[i].strip() or lines[i][:1] in " \t"):
+                i += 1
+            continue
+        if not val:
+            continue
+        quoted = val[0] in "\"'" and len(val) > 1 and val.endswith(val[0])
+        if quoted:
+            continue
+        if ": " in val or val.endswith(":"):
+            errors.append("key '%s' (line %d) has ': ' in an unquoted value; YAML reads a nested "
+                          "mapping: %r" % (k, i, val[:60]))
+        elif val[0] in YAML_INDICATORS:
+            errors.append("key '%s' (line %d) starts with the YAML indicator %r; quote it: %r"
+                          % (k, i, val[0], val[:60]))
+        elif val[0] == "#":
+            errors.append("key '%s' (line %d) starts with '#', so YAML drops it as a comment: %r"
+                          % (k, i, val[:60]))
+        elif val[0] in "\"'":
+            errors.append("key '%s' (line %d) opens a quote it never closes: %r" % (k, i, val[:60]))
+        elif val.count("[") != val.count("]") or val.count("{") != val.count("}"):
+            errors.append("key '%s' (line %d) has unbalanced brackets: %r" % (k, i, val[:60]))
+    return errors
+
+
+def fence_errors(body, offset=0):
+    """Code fences that never close, or that open inside an open block.
+
+    One stray fence flips the state for the rest of the note, so everything after it is
+    rendered as code in Obsidian. ``offset`` is added to the reported line numbers so
+    they match the file (frontmatter lines above the body).
+    """
+    errors = []
+    opened = None
+    for lineno, line in enumerate(body.split("\n"), 1):
+        m = FENCE_RE.match(line)
+        if not m:
+            continue
+        fence, info = m.group(1), m.group(2)
+        if fence[0] in info:
+            continue  # an inline span such as ```code```, not a fence line
+        info = info.strip()
+        if opened is None:
+            opened = (lineno, fence[0], len(fence), info)
+        elif fence[0] == opened[1] and len(fence) >= opened[2] and not info:
+            opened = None
+        elif fence[0] == opened[1] and len(fence) >= opened[2]:
+            # Long enough to close, but it carries an info string, so the block stays
+            # open and everything after it renders as code.
+            errors.append("code fence opened at line %d (info %r) is closed by a different fence "
+                          "at line %d" % (opened[0] + offset, opened[3], lineno + offset))
+            opened = (lineno, fence[0], len(fence), info)
+        # Anything shorter, or a fence of another character, is literal content of the
+        # open block (a ```json example inside a ````markdown block is not a fence).
+    if opened:
+        errors.append("code fence opened at line %d (info %r) is never closed"
+                      % (opened[0] + offset, opened[3]))
+    return errors
+
+
 class Page:
     def __init__(self, path):
         self.path = Path(path)
         self.rel = self.path.relative_to(VAULT).as_posix()
         self.name = self.path.stem
         text = read_text(self.path)
+        self.source_hash = hashlib.sha256(text.encode("utf-8")).hexdigest()
         m = FM_RE.match(text)
         self.has_fm = bool(m)
         self.fm = m.group(1) if m else ""

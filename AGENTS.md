@@ -18,7 +18,42 @@ This repository has **two instruction files** with different purposes:
 
 For any technical question the vault may cover (Kubernetes, MLOps, RAG, AWS, architecture, tools, papers...), **check the active PKM information profile's vault before web search or general knowledge**: read `pkm/wiki/catalog.md` (one line and tags per page), then the matching topic digest in `pkm/wiki/queries/state-of-*.md` and the cited notes. Personal and work are separate information profiles: they share this repository's structure, rules and curation philosophy, but their `pkm/wiki/` and `pkm/private/` content is independent. Never copy or restore private content from another profile. If this profile's wiki is absent, initialize an empty local workspace. The personal profile may use its configured Syncthing peers; the work profile on this machine does not. Follow the source URL on a note when you need evidence. Go outside the vault only when it has nothing relevant or the user asks for fresh information. Details are in `.claude/WIKI.md`.
 
+**The mechanical contract is `docs/retrieval-protocol.md`**, and it is the same for every agent, Hermes included:
+
+```bash
+python3 .claude/scripts/answerable.py --context "<the question>"
+```
+
+That prints one block — standing order, coverage verdict, the notes that justify it, and what a `no coverage` verdict obliges you to say — and it is the exact text the Hermes `vault-first-guard` hook injects before every turn. Hermes runs it for itself; Claude Code, Codex and any other agent must run it (or wrap it) before answering about the vault. `--rerank` lets Jev filter the candidates; `docs/retrieval-protocol.md` says what the ranking does and why the order is *not* Jev's.
+
+Layout rule: `AGENTS.md` is the entry point, `docs/` holds contracts that every vendor reads, `.claude/` only holds what a loader requires (`scripts/`, `skills/`), and `integrations/<harness>/` holds the adapters (the Hermes hook is `integrations/hermes/vault-first-guard/`, with its own README). The wrapper skills are `.claude/skills/second-brain-retrieval/SKILL.md` and `.claude/skills/video-notes/SKILL.md`, both symlinked into `~/.hermes/skills/note-taking/` for Hermes.
+
 Vault maintenance scripts (Python 3, standard library only) live in `.claude/scripts/` (next to `.claude/skills/`): `lint.py` (health check), `catalog.py` (regenerates `wiki/catalog.md` and `wiki/tag-index.md`) and `suggest_links.py` (proposes new wikilinks). Run them from the repository root. When creating a note, use the Write tool or pass a list of lines to any script (calling a newline join on a string instead of a list puts one character per line), then reread the file; `lint.py` reports this as "Corrupted format". They are meant to be triggered by the user through the `pkm-lint` and `pkm-link-enricher` skills; do not schedule them.
+
+### Hermes skill discovery
+
+`.claude/skills/` follows the Agent Skills open standard and loads automatically in
+Claude Code (project skills). Hermes Agent does not scan arbitrary repos for skills by
+default — it only auto-loads `~/.hermes/skills/`, plus any directory explicitly listed in
+its own `skills.external_dirs` config. If a Hermes-based agent working in this repo
+(Lilith, or any other Hermes instance) doesn't see the `pkm-*`/`obsidian-helper`/
+`web-summarizer`/`paper-summarizer` skills in its own skill index, check once per machine:
+
+```bash
+hermes config get skills.external_dirs
+```
+
+If this repo's `.claude/skills` absolute path isn't in the list, add it (this setting
+overwrites, so merge with any existing entries first instead of discarding them):
+
+```bash
+hermes config set skills.external_dirs '["<absolute path to this repo>/.claude/skills"]'
+```
+
+This is per-machine Hermes config, not vault content, so it is never committed here —
+each Hermes instance configures itself once. Do not rename or move `.claude/skills/` to
+"fix" this: that path is the fixed, non-configurable discovery location for Claude Code
+and the open standard; only Hermes needed pointing at it.
 
 ---
 

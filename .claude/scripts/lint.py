@@ -19,6 +19,15 @@ from pkmlib import (VAULT, CREATED_RE, FM_RE, Page, iter_pages, all_note_names, 
                     utf8_stdout, get_scalar)
 
 TYPES = {"article", "tutorial", "reference", "repo", "qa"}
+
+# Directories whose frontmatter belongs to whatever writes them, not to the vault
+# convention: agent transcripts, machine task queues and backups of other repos. The
+# corrupted-write guard still runs there; only the note-format rules are skipped.
+MACHINE_PREFIXES = (
+    "private/agents/cola/",
+    "private/agents/medha-board-backup/",
+    "private/claude-code/sessions/",
+)
 TAG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
@@ -41,6 +50,8 @@ def lint_private(add):
         raw = read_text(p.path).split("\n")
         if len(raw) > 15 and sum(1 for l in raw if len(l.strip()) <= 1) > 0.8 * len(raw):
             add("Corrupted format", "%s: almost every line has one character (bad write); rewrite the file" % p.rel)
+            continue
+        if any(p.rel.startswith(prefix) for prefix in MACHINE_PREFIXES):
             continue
         if not p.has_fm:
             add("Frontmatter", "%s: missing frontmatter" % p.rel)
@@ -93,7 +104,9 @@ def unlink_broken(pages, broken_by_page):
 
 def main():
     utf8_stdout()
-    pages = iter_pages()
+    # Briefs are generated from the notes they summarise: linting them would report the
+    # summary as an orphan and a duplicate, every time the notes change.
+    pages = [p for p in iter_pages() if not p.rel.startswith("wiki/briefs/")]
     names = all_note_names()
     findings = collections.OrderedDict()
 
@@ -150,6 +163,39 @@ def main():
                 add("Tags", "%s: tag '%s' is not lowercase kebab-case" % (p.rel, t))
         if len(p.tags) > 6:
             add("Tags", "%s: %d tags (consider fewer)" % (p.rel, len(p.tags)))
+
+    # concept owners: the notes the vault answers from must carry a fresh `verified` date.
+    # Trust expires: a note certified two years ago is a claim nobody re-read.
+    registry = VAULT / "wiki" / "ontology.md"
+    if registry.exists():
+        owners = set()
+        for line in read_text(registry).splitlines():
+            if not line.startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) < 6 or not cells[0] or set(cells[0]) <= set("-: "):
+                continue
+            if cells[0].lower() == "concept":
+                continue
+            owners.add(cells[2].strip("`").split("/")[-1].lower())
+        by_name = {p.name.lower(): p for p in pages}
+        today = datetime.date.today()
+        for name in sorted(owners):
+            p = by_name.get(name)
+            if p is None or is_meta(p):
+                continue
+            m = re.search(r"^verified\s*:\s*(\S+)", p.fm, re.M)
+            if not m:
+                add("Concept certification", "%s: concept owner with no 'verified' date" % p.rel)
+                continue
+            try:
+                d = datetime.date.fromisoformat(m.group(1).strip())
+            except ValueError:
+                add("Concept certification", "%s: verified %r is not YYYY-MM-DD" % (p.rel, m.group(1)))
+                continue
+            age = (today - d).days
+            if age > 180:
+                add("Concept certification", "%s: verified %d days ago" % (p.rel, age))
 
     # web notes: structure
     for p in pages:

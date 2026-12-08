@@ -1,0 +1,9 @@
+name: vault-first-guard
+version: 0.2.0
+description: Before every turn, route the question through the concept registry (pkm/wiki/ontology.md) and grep the whole Second Brain for its terms, injecting the owner notes, the matching paths and an explicit no-coverage verdict, plus Borja's standing order to consult it first.
+author: Lilith
+license: MIT
+manifest_version: 2
+provides_hooks:
+  - pre_llm_call
+tags: [pkm, second-brain, vault-first, ontology]
