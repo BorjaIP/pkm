@@ -83,3 +83,8 @@ tags:
 
 - [Docusaurus](https://docusaurus.io/)
 - [Pele](https://pele.run/) - Mermaid diagrams rendered to themeable SVG, a small JS library (`npm install pele`)
+
+## Code review & PR demos
+
+- PR-Agent (<https://github.com/qodo-ai/pr-agent>) - automated reviewer whose verdict is a CI check, so it works as a merge gate
+- [[Open Capture]] - records a UI change into a demo video or Before/After, for PRs a diff cannot explain

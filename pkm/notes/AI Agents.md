@@ -92,6 +92,7 @@ Skills are now collected in [[Agent Skills]].
 
 ## Articles
 
+- [[Open Factory Spec - Software Factories as Code]] — Warp publica bajo MIT un formato de directorio para definir una fábrica de agentes: workers con un `foreman`, blueprint de stages con gates humanos, scorers con rúbrica y benchmarks anclados a un sha; el spec no trae runtime
 - [[Agent platform of 2027 - blueprints from John Suh]] — la capa de aplicación como sistema operativo agéntico: agentes como actores aislados, N agentes sobre M máquinas, sistema de ficheros POSIX con RBAC por directorio, conversación separada de sesión, bandeja de aprobaciones y workflows durables definidos en código
 - [[Claude Can Do All of This - Most People Have No Idea]] — recorrido por las features de producto de Claude (Projects, Memory, Chrome, Cowork, tareas programadas, Skills, CLAUDE.md, Claude Code) con un prompt usable por cada una; el tema real es persistencia: no repetir el contexto cada sesión
 - [[OpenWorks - AI support network for small businesses]] — OpenAI pays practitioners to embed in local businesses: $8,000/month stipend, US-only pilot.
