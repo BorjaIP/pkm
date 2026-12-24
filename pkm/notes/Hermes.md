@@ -103,6 +103,8 @@ This delegation path differs from configuring the harness itself as an MCP serve
 
 The harness path is not a policy bypass: retain the harness's approvals and respect the Owner's authorization requirements for underlying services. Delegate only tasks and tool use that the relevant account and organization permit.
 
+Named delegation routes in the advanced-delegation model map select only a provider/model pair, optionally with a reasoning effort; they cannot launch an external CLI. A CLI harness such as Claude Code therefore needs its own explicit skill rather than a model-map entry. If some routes should be used only when named explicitly, filter them out of the difficulty-based route-ledger suggestions as well: route descriptions are guidance for the delegating model, not access controls, so an unfiltered ledger can still suggest them automatically.
+
 For ticket creation, the user's preferred harness order is Claude Code, then Cursor Agent, then Codex CLI. This is a priority/fallback sequence, not round-robin: begin with Claude for each request and move on only if the harness or an authorized ticket integration is unavailable. Never switch harnesses to evade an explicit permission denial, organizational policy or required Owner approval. Verify a created ticket by reading it back before reporting success. The detailed procedure is in the `ticket-harness-routing` Hermes skill.
 
 ### Cross-session instructions and profiles
