@@ -25,6 +25,7 @@ relations:
 - [[8 Types of Prompt Engineering]]
 - [[GPU optimized techniques for training transformer models at-scale]]
 - [[Prompt-engineering-guide]]
+- [[LLM Code Review]] — prompt, context and evaluation design for a fast, accurate pull-request reviewer
 # Prompt Types & Techniques
 
 - [[Prompting Frameworks for Large Language Models - A Survey]]

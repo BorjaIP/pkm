@@ -29,6 +29,7 @@ relations:
 | [OSINT4ALL](https://start.me/p/L1rEYQ/osint4all) | Curated start.me page of OSINT/SOCMINT resources |
 | [[Flipper Zero]] | Portable multi-protocol tool for RFID, NFC, sub-GHz and IR, used for physical-security testing |
 | [garak](https://github.com/NVIDIA/garak) | NVIDIA's LLM vulnerability scanner: probes models and LLM apps for prompt injection, jailbreaks, data leakage and more |
+| [Shannon](https://github.com/KeygraphHQ/shannon) | Autonomous AI pentester for web apps and APIs: reads the source, exploits the running app, reports only proven findings (AGPL-3.0) |
 # Secure Protocols
 ## TLS
 

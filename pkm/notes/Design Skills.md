@@ -23,6 +23,19 @@ Agent skill files for web design that are worth pulling into a project, and what
 | **tasteskill v2** | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Art direction for public-facing pages: one section per screen, equal content edges, quiet motion, real assets, an explicit type scale. Diagnoses the "AI-made" look precisely. Ships Node scripts and a headless-Chrome consistency checker. |
 | **TypeUI registry** | [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills) | 67 ready design systems (`minimal`, `mono`, `editorial`, `modern`, `levels`…) with `SKILL.md` plus a human `DESIGN.md`. Pull one with `npx typeui.sh pull minimal`. Use as **token reference** — type scale, spacing rhythm, colour ramp — not as a skin to copy. |
 
+## UI/UX improvement
+
+Sources for polishing an interface that already exists or removing the generated look.
+
+| Source | What it gives you | Licence |
+|---|---|---|
+| [Impeccable](https://github.com/pbakaus/impeccable) | Commands to critique, audit and polish existing UI, plus deterministic detector rules. Strongest on interfaces that already exist. | Apache 2.0 |
+| [Hallmark](https://github.com/Nutlope/hallmark) | Design skill that refuses the generated look; `redesign` and `audit` for existing pages. | MIT |
+| [unslop](https://github.com/heydamir/unslop) | Finds the slop, sets a direction from the product and fixes the screen pass by pass. | CC BY 4.0 |
+| [unslop-anything](https://github.com/erkamyaman/unslop-anything) | Detects and fixes template-looking UI and UX on web and mobile. | MIT |
+| [Astryx](https://github.com/meta/astryx) | React 19 + StyleX design system with 150+ accessible components; useful as a reference even without adopting it. | MIT |
+| [Stageshow](https://github.com/benjitaylor/skills/tree/main/stageshow) | Builds faux product UI and cursor demos for marketing pages and docs, not for the product itself. | MIT |
+
 ## The ideas that survive being distilled
 
 - A page looks machine-made when nothing in it was *decided*: centred headline, a small label above it, a row of icon cards, a soft gradient, thin rules, a monospace caption.

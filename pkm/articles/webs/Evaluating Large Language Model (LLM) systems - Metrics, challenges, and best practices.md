@@ -55,3 +55,4 @@ Benchmarks such as GLUE, HellaSwag, TruthfulQA or MMLU rate a bare model, but an
 [[Evaluating RAG pipelines with Ragas + LangSmith]]
 [[ARAGOG - Advanced RAG Output Grading]]
 [[LLMs Will Always Hallucinate, and We Need to Live With This]]
+[[Leading AI Evaluation - A Field Guide to LLM and Agent Evaluation]]
